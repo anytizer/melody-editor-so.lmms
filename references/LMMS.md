@@ -5,6 +5,11 @@
 - Import this plugin into LMMS's plugin repository.
 - Notify your cmake.
 
+## Step 0: Preparation
+
+- Patch LMMS code: `class PianoRollWindow : public Editor, SerializingObject` in __PianoRoll.h__:
+- Appending __LMMS_EXPORT__: `class LMMS_EXPORT PianoRollWindow : public Editor, SerializingObject`
+
 ## Step 1
 
 ```
@@ -28,7 +33,7 @@ Optionally, you can add this project as git a subodule for lmms.
 - Then `make -j$(nproc)` or compile the copy of your LMMS normally.
 
 It will create a new shared object: `libmelodyeditor.so` file into the plugin repository.
-There may be a corresponding .dll file in case of Windows.
+*There may be a corresponding .dll file in case of Windows.*
 
 ## Step 3
 
