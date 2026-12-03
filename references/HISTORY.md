@@ -1,5 +1,11 @@
 # Significant Changes (Monthly)
 
+## 2026-12
+
+- Compiles under Windows settings too: Visual Studio 2026, Qt6.
+- Follow some hints at [this gist](https://gist.github.com/anytizer/a674f2d24cd91dd2ffc510963e1a241c).
+- .dll is not yet ready for drop-in replacement.
+
 ## 2026-06
 
 - Documentation retouch.
