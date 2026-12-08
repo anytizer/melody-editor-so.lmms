@@ -5,7 +5,7 @@
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
- #include <string>
+#include <string>
 
 #include <QWidget>
 
@@ -108,7 +108,7 @@ void MelodyEditor::loadFile(const QString& filename)
 
 void MelodyEditor::importFromClip()
 {
-	if (!m_midiClip) return m_log->setPlainText("Open a clip in Piano Roll first");
+	if (!m_midiClip) { return m_log->setPlainText("Open a clip in Piano Roll first"); }
 	parser()->importFromClip(m_midiClip);
 
 	return m_log->setPlainText(parser()->logMessages());
