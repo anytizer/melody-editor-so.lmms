@@ -99,6 +99,12 @@ PluginView* MelodyEditor::instantiateView(QWidget*)
 
 void MelodyEditor::loadFile(const QString& filename)
 {
+	if (!sizeCheck(filename))
+	{
+		m_log->setPlainText(QString("File is too large to load: %1").arg(filename));
+		return;
+	}
+
 	m_document->setPlainText(fileContents(filename));
 	m_file = filename;
 

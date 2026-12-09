@@ -13,7 +13,6 @@
 #include <QDragEnterEvent>
 #include <QDropEvent>
 #include <QMimeData>
-#include <QFileInfo>
 #include <QDir>
 #include <QFileSystemWatcher>
 #include <QLabel>
@@ -217,14 +216,6 @@ namespace lmms::gui
 		if(ofd.exec() == QDialog::Accepted && !ofd.selectedFiles().isEmpty())
 		{
 			auto filename = ofd.selectedFiles()[0];
-			QString basename = QFileInfo(filename).fileName();
-
-			if (!sizeCheck(filename))
-			{
-				m_plugin->m_log->setPlainText(QString("%1: %2").arg("File is too large to load").arg(basename));
-				return;
-			}
-
 			m_plugin->loadFile(filename);
 		}
 	}
