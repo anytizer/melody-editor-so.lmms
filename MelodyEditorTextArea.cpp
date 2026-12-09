@@ -21,7 +21,6 @@
 #include <QRegularExpression>
 
 #include <QMessageBox>
-//#include <QDebug>
 
 #include "MelodyEditorTextArea.h"
 #include "src/includes/Utilities.h"

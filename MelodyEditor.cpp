@@ -15,8 +15,6 @@
 #include <QPlainTextDocumentLayout>
 #include <QTextDocument>
 
-//#include <QDebug>
-
 #include "ComboBoxModel.h"
 #include "embed.h"
 #include "plugin_export.h"

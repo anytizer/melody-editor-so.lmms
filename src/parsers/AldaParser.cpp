@@ -10,7 +10,6 @@
 #include <set>
 #include <vector>
 
-#include <QDebug>
 #include <QDomDocument>
 #include <QFile>
 #include <QSet>
