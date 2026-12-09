@@ -15,7 +15,7 @@
 #include <QPlainTextDocumentLayout>
 #include <QTextDocument>
 
-#include <QDebug>
+//#include <QDebug>
 
 #include "ComboBoxModel.h"
 #include "embed.h"
@@ -144,8 +144,8 @@ void MelodyEditor::parseNotations(QString notations)
 //! Live coding: Parse whole text
 void MelodyEditor::parse()
 {
-	if (!m_liveCodingModel->value()) return;
-	
+	if (!m_liveCodingModel->value()) { return; }
+
 	this->parseNotations(m_document->toPlainText());
 }
 
