@@ -1,17 +1,33 @@
 # Melody Editor
 
-This plugin is stable in [many aspects](references/HISTORY.md). But some parsers may be developing. Yet, they are functional to huge extent. This is not a text editor; but notations parsing engine. Compile [this plugin](references/LMMS.md) along with [LMMS](httos:://github.com/LMMS/lmms/) to obtain libmelodyeditor.so. `MelodyEditor` then builds MIDI Clips directly into Piano Roll.
+`MelodyEditor` is a one-time data entry tool for building MIDI Clip in [LMMS](https://github.com/LMMS/lmms/) using text version of your notations.
+
+This plugin is stable in [many aspects](references/HISTORY.md).
+But some parsers may be developing. Yet, they are functional to huge extent.
+
+## How To Compile?
+
+[Compile MelodyEditor](references/LMMS.md) along with LMMS, like other regular plugins.
+Unfortunately, it is NOT the official plugin yet.
+Once compiled, you can open it from Tools > Melody Editor.
+
+## How to get a help?
 
 - For support, please ask or tag: [@anytizer](https://github.com/anytizer/melody-editor-so.lmms/issues) or associated volunteers.
-- Your ideas to improve this plugin are welcome.
-- Helps to "document" your melodies back in text format.
+- Also, your ideas to improve this plugin are welcome.
+
+## Notations Parsers
+
+Each parser has its own ability to understand regular notations.
+You should not try to cross-parse a notation set with wrong parser.
+Since notations are written differently in various formats; we have tried to include their own parsers.
 
 ## Parsers Supported
 
 Parser              | Readable Link                                   | Depends on
 --------------------|-------------------------------------------------|-------------
-ABC Parser          | [Quick Manual](references/abc/README.md)        | [ABC-parser](https://github.com/MeesCode/ABC-parser/)
-Alda Parser         | [Quick Manual](references/alda/README.md)       |
+[ABC-parser](https://github.com/MeesCode/ABC-parser/)          | [Quick Manual](references/abc/README.md)        | [About .abc Notation](https://en.wikipedia.org/wiki/ABC_notation), [.abc Standard v2.2](https://abcnotation.com/wiki/abc:standard:v2.2)
+Alda Parser         | [Quick Manual](references/alda/README.md)       | [Alda-Lang](https://github.com/alda-lang/alda)
 Bhatkhande Parser   | [Quick Manual](references/bhatkhande/README.md) | Expressions and song structure based macros
 English Parser      | [Quick Manual](references/english/README.md)    | English Dialect
 SARGAM Parser       | [Quick Manual](references/sargam/README.md)     | Hindustani and Carnatic Dialect
