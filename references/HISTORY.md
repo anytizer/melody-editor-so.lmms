@@ -2,9 +2,10 @@
 
 ## 2026-12
 
+- Strings class in use (Utilities)
 - Compiles under Windows settings too: Visual Studio 2026, Qt6.
 - Follow some hints at [this gist](https://gist.github.com/anytizer/a674f2d24cd91dd2ffc510963e1a241c).
-- .dll is not yet ready for drop-in replacement.
+- .dll is NOT yet ready for drop-in replacement.
 
 ## 2026-06
 
@@ -16,7 +17,7 @@
 - Documents placed together in references.
 - Bhatkhande like support has been added by @allejok96.
   - manually assigned keys
-  - repeatitions of notations
+  - repetitions of notations
   - macros
   - glides
 
