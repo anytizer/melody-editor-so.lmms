@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include "../includes/Utilities.h"
+
 #include <vector>
 #include <QString>
 
@@ -46,7 +48,7 @@ struct Dialect
  * @todo Flats are not parsed. Rather use sharps only.
  */
 const Dialect ENGLISH_DIALECT = {
-	"Western / English",
+	MelodyEditorStrings::english,
 	"ns-english",
 	{
 		{"-1", "....."}, // @todo: Possibly does not support | requires testing
@@ -65,7 +67,7 @@ const Dialect ENGLISH_DIALECT = {
 
 // @todo Temporarily disabled. Testing required.
 const Dialect CARNATIC_DIALECT = {
-	"SARGAM / Carnatic",
+	MelodyEditorStrings::carnatic,
 	"ns-carnatic",
 	{
 		{"S", "C"},
@@ -118,7 +120,7 @@ const Dialect CARNATIC_DIALECT = {
  * @see https://stackoverflow.com/questions/12048256/
  */
 const Dialect HINDUSTANI_DIALECT = {
-	"SARGAM / Hindustani",
+	MelodyEditorStrings::hindustani,
 	"ns-hindustani",
 	{
 		// Replace characters not used in SARGAM

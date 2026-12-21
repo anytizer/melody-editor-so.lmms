@@ -247,7 +247,7 @@ public:
     // @todo dialects
     BhatkhandeParser();
 
-    QString name() const override { return "Bhatkhande"; }
+    QString name() const override { return MelodyEditorStrings::bhatkhande; }
     std::string icon() const override { return "ns-bhatkhande"; }
     QString help() const override { return ""; } // @todo
     QString logMessages() const override { return ""; }  // @todo?

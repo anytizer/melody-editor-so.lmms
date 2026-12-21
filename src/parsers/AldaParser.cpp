@@ -3,7 +3,7 @@
  * 
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
-
+#include "../includes/Utilities.h"
 #include "AldaParser.h"
 
 #include <exception>
@@ -42,6 +42,7 @@ static const QRegularExpression START_OF_TIE("~\\s*\\d"); // differentiates a ti
 static const QRegularExpression VARIABLE("[a-zA-Z]{2}[a-zA-Z0-9_]*");
 static const QRegularExpression WHITESPACE_ONLY("[\\s]+");
 
+// @see https://github.com/alda-lang/alda/blob/master/client/model/instruments.go
 // Copied from alda/client/model/instruments.go
 static const std::map<QString, int> SOUNDFONT_PATCH_NAMES{
 	{"acoustic-grand-piano", 0},

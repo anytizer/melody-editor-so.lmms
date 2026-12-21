@@ -207,7 +207,7 @@ struct Score
 class AldaParser : public AbstractParser
 {
 public:
-	QString name() const override { return "Alda"; }
+	QString name() const override { return MelodyEditorStrings::alda; }
 	std::string icon() const override { return "ns-alda"; }
 	QString help() const override { return "TODO"; }
 	QString logMessages() const override { return m_score.warnings.join("\n"); }

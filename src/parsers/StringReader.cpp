@@ -82,7 +82,7 @@ QRegularExpressionMatch StringReader::match(const QRegularExpression& regex, boo
 		m_pos,
 		QRegularExpression::NormalMatch,
 		QRegularExpression::AnchoredMatchOption
-		);
+	);
 
 	if (consume)
 	{

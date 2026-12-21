@@ -9,6 +9,7 @@
 
 #include "Note.h"
 
+#include "../includes/Utilities.h"
 #include "AbstractParser.h"
 #include "SimpleDialects.h"
 #include "StringReader.h"

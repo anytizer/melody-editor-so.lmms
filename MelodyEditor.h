@@ -11,6 +11,7 @@
 
 #include "MidiClip.h"
 #include "ToolPlugin.h"
+#include "PianoRoll.h"
 
 class QTextDocument;
 
@@ -22,6 +23,7 @@ namespace lmms
 namespace lmms::gui
 {
 	class MelodyEditorView;
+	class PianoRollWindow;
 }
 
 namespace lmms::melodyeditor

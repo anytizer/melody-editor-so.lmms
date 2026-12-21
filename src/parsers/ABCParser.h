@@ -18,14 +18,14 @@ namespace lmms::melodyeditor
 class ABCParser : public AbstractParser
 {
 public:
-	QString name() const override { return "ABC Parser"; }
+	QString name() const override { return MelodyEditorStrings::abc; } // "ABC Notation (.abc)";
 	std::string icon() const override { return "ns-abc"; }
 	QString help() const override { return ""; }
 	QString logMessages() const override { return ""; }
 
 	void parse(const QString& string) override;
 
-	// Since we only write to piano roll, it's safe to write if piano roll was previously changed
+	// Since we only write to piano roll, it's safe to write even if piano roll was previously changed
 	bool isSafeToWrite(const MidiClip* clipInPianoRoll, const std::vector<const Model*>& previous)
 	{
 		return std::find(previous.begin(), previous.end(), clipInPianoRoll) != previous.end();

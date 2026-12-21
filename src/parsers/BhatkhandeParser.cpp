@@ -5,6 +5,7 @@
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
+#include "../includes/Utilities.h"
 #include "BhatkhandeParser.h"
 
 #include "AutomationClip.h"

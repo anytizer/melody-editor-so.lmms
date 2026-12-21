@@ -5,12 +5,13 @@
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
+#include "../includes/Utilities.h"
 #include "ABCParser.h"
 
 extern "C"
 {
 	// third party tool
-     #include "../../ABC-parser/abc_parser.h"
+	#include "../../ABC-parser/abc_parser.h"
 }
 
 #include "MidiClip.h"
@@ -19,7 +20,7 @@ namespace lmms::melodyeditor
 {
 
 static constexpr int MAX_VOICES = 20;
-static constexpr int MAX_NOTES = 1024; // 512; // 256; // 128; // pool exhausted
+static constexpr int MAX_NOTES = 2048; // 1024; // 512; // 256; // 128; // pool exhausted
 
 void ABCParser::parse(const QString& string)
 {

@@ -37,4 +37,5 @@ BUILD_PLUGIN(
     src/assets/ns-bhatkhande.svg
     src/assets/ns-hindustani.svg
     src/assets/ns-english.svg
+    src/assets/ns-carnatic.svg
 )

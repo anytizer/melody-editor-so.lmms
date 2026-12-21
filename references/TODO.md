@@ -8,6 +8,7 @@
 
 ## Others
 
+- Make file open window list each extension in separate line.
 - Provide an example of copyrights free notation for all parsers registered.
 - Apply input/output filters for .abc, .txt, .lrc, .alda (while .lrc is out of scope) in LMMS way.
 - Update drop zone accept these file types immediately. Replace openNotationsFileSelector().

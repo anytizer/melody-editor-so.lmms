@@ -50,7 +50,7 @@ namespace lmms::gui
 	{
 		int buttonHeight = 32;
 
-		this->setWindowTitle("Melody Editor (Text Based)"); // optional
+		this->setWindowTitle(MelodyEditorStrings::name); // "Melody Editor (Text Based)" // optional | overrides
 		this->setAcceptDrops(true);
 		this->setMinimumSize(600, 400);
 

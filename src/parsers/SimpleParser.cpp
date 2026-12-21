@@ -13,8 +13,8 @@
 #include "Note.h"
 #include "MidiClip.h"
 
-#include "SimpleParser.h"
 #include "../includes/Utilities.h"
+#include "SimpleParser.h"
 
 
 namespace

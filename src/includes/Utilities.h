@@ -22,6 +22,25 @@ namespace lmms
 
 namespace lmms::melodyeditor
 {
+    /**
+     * Front facing texts
+     */
+    class MelodyEditorStrings
+    {
+    public:
+        static constexpr auto name = "Melody Editor";
+        
+        /**
+         * Parsers' names
+         */
+        static constexpr auto abc = "ABC Notation (.abc)";
+        static constexpr auto alda = "Alda-Lang (.alda)";
+        static constexpr auto bhatkhande = "Bhatkhande / Macros";
+        static constexpr auto english = "Western / English";
+        static constexpr auto hindustani = "SARGAM / Hindustani";
+        static constexpr auto carnatic = "SARGAM / Carnatic";
+    };
+
     QString fileContents(QString filePath);
     
     /**
