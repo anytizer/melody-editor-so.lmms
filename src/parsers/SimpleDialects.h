@@ -66,6 +66,7 @@ const Dialect ENGLISH_DIALECT = {
 };
 
 // @todo Temporarily disabled. Testing required.
+// Notations MUST be numerated.
 const Dialect CARNATIC_DIALECT = {
 	MelodyEditorStrings::carnatic,
 	"ns-carnatic",
@@ -104,7 +105,7 @@ const Dialect CARNATIC_DIALECT = {
 		{"Ṡ", "S*"},
 		{"Ṡ", "S*"},
 		{"’", "*"},
-		}
+	}
 };
 
 /**

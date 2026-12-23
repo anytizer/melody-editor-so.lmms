@@ -1,6 +1,8 @@
 /**
  * NotationsFormatter.cpp - Extracts just the notations in easy-to-view columns.
  *                        - Comments are stripped out.
+ *                        - Other comments are thrown away.
+ *                        - Makes notations printable in matrix.
  *
  * Copyright (c) 2026 Bimal Poudel <anytizer@users.noreply.github.com>
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>

@@ -2,15 +2,16 @@
 
 ## 2026-12
 
-- Strings class in use (Utilities)
-- Compiles under Windows settings too: Visual Studio 2026, Qt6.
+- Each parsers now refer to Strings class (Utilities.h) for constant literals.
+- Tested to compile under Windows settings too: Visual Studio 2026, Qt6.
 - Follow some hints at [this gist](https://gist.github.com/anytizer/a674f2d24cd91dd2ffc510963e1a241c).
-- .dll is NOT yet ready for drop-in replacement.
+
 
 ## 2026-06
 
 - Documentation retouch.
 - Help text and F1 key introduced.
+
 
 ## 2026-02
 
@@ -20,6 +21,7 @@
   - repetitions of notations
   - macros
   - glides
+
 
 ## 2026-01
 
@@ -46,6 +48,7 @@
  - Temporarily removed incomplete parsers.
  - Completely removed missing and none parsers.
 
+
 ## 2025-12
 
  - (c) Year bump up.
@@ -64,6 +67,7 @@
  - Applied scroll bar with text zoom.
  - Removed unnecessary UI elements that were originally intended to write to external files.
 
+
 ## 2025-09
 
  - Using custom text editor for zooming text with mouse wheel and ctrl key
@@ -72,6 +76,7 @@
  - ctrl+enter to update the midi clip instantly
  - Plugin compiled back in Qt 5 as well. However, Qt6 preferred.
  - Updated the documentations.
+
 
 ## 2025-07
 
@@ -82,6 +87,7 @@
  - Added the list of keys allowed in specific system.
  - Some sample notations added for testing purpose.
  - Example for testing English notes added.
+
 
 ## 2025-06
 

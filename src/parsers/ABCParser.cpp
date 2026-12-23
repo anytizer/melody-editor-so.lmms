@@ -19,8 +19,9 @@ extern "C"
 namespace lmms::melodyeditor
 {
 
-static constexpr int MAX_VOICES = 20;
+static constexpr int MAX_VOICES = 10; // do not enter a big number!!
 static constexpr int MAX_NOTES = 2048; // 1024; // 512; // 256; // 128; // pool exhausted
+
 
 void ABCParser::parse(const QString& string)
 {
@@ -66,6 +67,7 @@ void ABCParser::parse(const QString& string)
 	// Reuse memory for another parse
 	sheet_reset(&g_sheet);
 }
+
 
 std::vector<const Model*> ABCParser::write(MidiClip* clipInPianoRoll)
 {

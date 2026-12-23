@@ -153,21 +153,20 @@ std::vector<BhatkhandeLexer::Token> BhatkhandeLexer::scan(const std::string& str
 		{
 		case '{': addToken({Token::Type::CurlyLeft, pos}); break;
 		case '}': addToken({Token::Type::CurlyRight, pos}); break;
+		case '(': addToken({Token::Type::ParenLeft, pos}); break;
+		case ')': addToken({Token::Type::ParenRight, pos}); break;
+        case '[': addToken({Token::Type::SquareLeft, pos}); break;
+		case ']': addToken({Token::Type::SquareRight, pos}); break;
 		case '-': addToken({Token::Type::Dash, pos}); break;
         case '.': addToken({Token::Type::Dot, pos}); break;
 		case '=': addToken({Token::Type::Equal, pos}); break;
 		case '\n': addToken({Token::Type::Newline, pos}); break;
-		case '(': addToken({Token::Type::ParenLeft, pos}); break;
-		case ')': addToken({Token::Type::ParenRight, pos}); break;
         case '\'': addToken({Token::Type::SingleQuote, pos}); break;
-        case '[': addToken({Token::Type::SquareLeft, pos}); break;
-		case ']': addToken({Token::Type::SquareRight, pos}); break;
         case '*': addToken({Token::Type::Star, pos}); break;
-
-		case '#':
-			handleHash();
-			break;
-		case ' ': case '\r': case '\t':
+		case '#': handleHash(); break;
+		case ' ':
+		case '\r':
+		case '\t':
 			handleWhitespace();
 			break;
 		default:

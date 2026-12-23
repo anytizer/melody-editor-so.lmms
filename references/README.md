@@ -9,6 +9,7 @@ These notations are then __parsed__ to create a MIDI Clip Data within the Piano-
 
 [Compile as LMMS Plugin](LMMS.md).
 
+
 # Features
 
 - Ctrl + / toggles a comment in block of selections.
@@ -21,6 +22,7 @@ These notations are then __parsed__ to create a MIDI Clip Data within the Piano-
 - 20kb limits applied on input size.
 - Does not obstruct live playing in the Piano Roll.
 
+
 # Quick Manual
 
  - Open song editor.
@@ -32,50 +34,54 @@ These notations are then __parsed__ to create a MIDI Clip Data within the Piano-
 
  Thats it!
 
+
 ## Next Steps
 
  - Learn about how to write notations [here](https://github.com/anytizer/melody-editor.so.lmms) for this plugin.
  - Also in Discussion page [here](https://github.com/LMMS/lmms/discussions/7950).
 
+
 # Documentation
 
 You need to format your notations into human readable form with the following considerations.
 
-Features              | Western notes Parser           | SARGAM notes Parser          | Virtual Keyboard Parser
-----------------------|--------------------------------|------------------------------|-------------------------
-Natural notes         | `C`, `D`, `E`, `F`, `G`, `A`, `B` | `S`, `R`, `G`, `m`, `P`, `D`, `N` | Alpha-Numerals (QWERTY) keyboard
-Shaprs/Flat notes     | `C#`, `D#`, `F#`, `G#`, `A#` | `r`, `g`, `M`, `d`, `n` | Alpha-Numerals (QWERTY) keyboard
-Higher octaves marker | Append octave number eg. `C5 D6` | Append an asterisk `*` eg. `S*, R**` | ??
-Lower octaves marker  | Append octave number eg. `C3 D2` | Append a dot `.` eg. `S., R..` | ??
-Chord Making `*`      | Brace notes within `[` and `]` | Brace notes within `[` and `]` | Brace notes within `[` and `]`
-Longer chord lengths  | Add a dash `-` BEFORE `]`.     | Add a dash `-` before `]`.     | Add a dash `-` before `]`.
-Time shared / split notes | Comma eg. `C#,D#`          | Comma eg. `r,g`                | ??
-Silence / Pause marker| Use `x` wherever needed.       | Use `x` wherever needed.       | `SPACE` character
-Longer silence marker | Introduce another `x`.         | Introduce another `x`.         | Introduce a pipe `|`.
-Continuation mark     | Add a dash `-`                 | Add a dash `-`                 | ??
-Comments per line     | Start a line with hash `#`.    | Start a line with hash `#`.    | ??
-Sharps / Flats        | Only sharps understood. ~~flats~~ | Lower case for komal notes. | ??
-Example 1 - chords    | `[ C E G  - - - ] A A,B A G`   | `[ S R G - - - ] D D,N D P`    | [qwe]tyu-iop
-Example 2 - long note | `G3 A3 E4 D4 - G4,A4 B4 D5 C5 - - -` | `P. D. G R - P,D N R* S* - - -`  | ??
-Example 3 - silence / pause | `C x D x E x G -`  | `S x R x G x P -` | ??
-Help Link / Discuss   | [here](https://github.com/LMMS/lmms/discussions/7950) | [here](https://github.com/LMMS/lmms/discussions/7950) | [here](https://github.com/LMMS/lmms/discussions/7950)
+Features              | Western notes Parser           | SARGAM notes Parser          
+----------------------|--------------------------------|------------------------------
+Natural notes         | `C`, `D`, `E`, `F`, `G`, `A`, `B` | `S`, `R`, `G`, `m`, `P`, `D`, `N`.
+Sharp notes           | `C#`, `D#`, `F#`, `G#`, `A#` | `r`, `g`, `M`, `d`, `n`.
+Sharp notes           | - | -
+Higher octaves marker | Append octave number eg. `C5 D6`. | Append an asterisk `*` eg. `S*, R**`.
+Lower octaves marker  | Append octave number eg. `C3 D2`. | Append a dot `.` eg. `S., R..`.
+Chord Making          | Brace notes within `[` and `]`.| Brace notes within `[` and `]`.
+Longer chord lengths  | Add a dash `-` BEFORE `]`.     | Add a dash `-` before `]`.
+Time shared / split notes | Comma eg. `C#,D#`.         | Comma eg. `r,g`.
+Silence / Pause marker| Use `x` wherever needed.       | Use `x` wherever needed.
+Longer silence marker | Introduce another `x`.         | Introduce another `x`.
+Continuation mark     | Add a dash `-`.                | Add a dash `-`.
+Comments per line     | Start a line with hash `#`.    | Start a line with hash `#`.
+Sharps / Flats        | Only sharps understood. ~~flats~~ | Lower case for komal notes.
+Example 1 - chords    | `[ C E G  - - - ] A A,B A G`   | `[ S R G - - - ] D D,N D P`
+Example 2 - long note | `G3 A3 E4 D4 - G4,A4 B4 D5 C5 - - -` | `P. D. G R - P,D N R* S* - - -`
+Example 3 - silence / pause | `C x D x E x G -`  | `S x R x G x P -`
+Help Link / Discuss   | [here](https://github.com/LMMS/lmms/discussions/7950) | [here](https://github.com/LMMS/lmms/discussions/7950)
 
-`*`: Feature is in test mode
 
 # Testing Examples
 
 * Set signature: 3/4, 180 bpm.
 * Set active midi clip window.
-* Open LMMS Menu > Tools > Melody Editor.
+* Open `Tools` > `Melody Editor`.
 * Paste one of the notes from below, in the input area.
 * Select the correct notation type or parsing engine.
 * Hit "Update MIDI Clip".
 * Now, play the song ;-)
 
+
 ## Example: Happy Birthday song
 
 - Courtesy: AI search results and human edits.
 - Details [here](examples/).
+
 
 ### Example 1: SARGAM in Romanized Letters
 
@@ -88,6 +94,7 @@ x N,N n  - M d - M -
 
 For this notation set, pick "SARGAM".
 
+
 ### Example 2: SARGAM in Devaganari Scripts
 
 ```
@@ -98,6 +105,7 @@ x नि,नि  नि॒  -  मे  नि॒  -  मे -
 ```
 
 For this notation set, pick "SARGAM".
+
 
 ### Example 3: English, with Symbols
 
@@ -110,6 +118,7 @@ x B,B   A#  - F# G# - F# -
 
 For this notation set, pick "ENGLISH".
 
+
 ### Example 4: English, with Octave Numbers
 
 ```
@@ -120,6 +129,7 @@ x B4,B4   A#4 - F#4 G#4 - F#4 -
 ```
 
 For this notation set, pick "ENGLISH".
+
 
 # Notes Allowed
 
@@ -132,18 +142,9 @@ SARGAM         | S  | r   | R  | g   | G  | m  | M   | P  | d  | D  | n   | N
 English        | C  | C#  | D  | D#  | E  | F  | F#  | G  | G# | A  | A#  | B
 English        | C4 | C#4 | D4 | D#4 | E4 | F4 | F#4 | G4 | G#4| A4 | A#4 | B4
 
-<!--
-German         | C  | C#  | D  | D#  | E  | F  | F#  | G  | G# | A  | A#  | H
-Carnatic`*`    | S  | r   | R  | g   | G  | m  | M   | P  | d  | D  | n   | N
-Numeric        |    |     |    |     |    |    |     |    |    |    |     |  
-Virtual Piano  |    |     |    |     |    |    |     |    |    |    |     |  
-[ALDA](https://alda.io/)           |    |     |    |     |    |    |     |    |    |    |     |  
-[ABC Notation](https://abcnotation.com/)   |    |     |    |     |    |    |     |    |    |    |     |  
-
-`*`: Partial performance
--->
 
 ## Additional Notes (Table Expansion for Notes Allowed)
+
 Completed?   | MIDI           | Notes                                            | Help Wanted?
 -------------|----------------|--------------------------------------------------|--------------
 [ Yes ]      | SARGAM         | Romanized Letters                                | Yes
@@ -151,13 +152,13 @@ Completed?   | MIDI           | Notes                                           
 [ No ]       | Carnatic       | `Partial Performance`; NOT tested | Yes
 [ Yes ]      | English        | Without octave number | Yes
 [ Yes ]      | English        | With octave number | Yes
-[ No ]       | German         | Without octave number | Yes
+[ No ]       | German         | Without octave number; using English Dialect | Yes
 [ No ]       | Numeric        | - | Yes
-[ No ]       | Virtual Piano  | - | Yes
 [ No ]       | Alda           | - | Yes
 [ No ]       | ABC Notation   | - | Yes
 
 Note: This table (Additional Notes) is a horizontal expansion of the table from above (Notes Allowed).
+
 
 ## Symbols Allowed
 
@@ -172,9 +173,10 @@ Note: This table (Additional Notes) is a horizontal expansion of the table from 
 Some special keys are also allowed, in order to be maximum user friendly typed notaions.
 Example: `/` for `|`. `~` for `-`. Please study the source code variables for find and replace.
 
-# ToDOs and History
+
+# ToDos and History
 
 - Need to support multiple instruments at once?
-- Please see [ToDo](TODO.md) file. Also, a help is needed.
-- Please see [History](HISTORY.md) file for change logs.
-- Please see [References](WHERE.md) that were used to learn.
+- [ToDo](TODO.md) file. Also, a help is needed.
+- [History](HISTORY.md) file for change logs.
+- [References](WHERE.md) that were used to learn.

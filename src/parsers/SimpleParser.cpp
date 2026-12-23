@@ -48,7 +48,10 @@ int pianoKey(const char c)
 	case 'G': case 'g': return 7;
 	case 'A': case 'a': return 9;
 	case 'B': case 'b': return 11;
+	
+	// German: https://en.wikipedia.org/wiki/Helmholtz_pitch_notation
 	case 'H': case 'h': return 11;
+	
 	default: return -1;
 	}
 }

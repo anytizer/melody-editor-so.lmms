@@ -4,7 +4,9 @@
 
 @see issues in GitHub for full ToDos.
 
+
 ## UI
+
 
 ## Others
 
@@ -27,12 +29,15 @@
 - Use tr() translate texts.
 - Replace all icons with proper notation system identifications, eg. ns-abc.
 
+
 ## Discuss
 
 - Reserve a namespace for this plugin, with the community polls to acquire global namespace under LMMS.
 - Rename Bhatkhande Parser to better name by its qualities. eg. Expressive Replacer.
 
+
 ## Difficult/Overlapping notes:
+
 - Arpeggio
 - Chords
 - Strum
@@ -54,6 +59,7 @@
 		- eg. Visual Studio Code
 		- eg. Notepad++
 
+
 ## Currently out-of-scope
 
 - Make notations formatter for printer friendly.
@@ -73,7 +79,9 @@
 - Introduce file type extension: .melody, .sargam, .notation, .txt | poll
 - To save the melody file to an external path.
 
+
 ## Done
+
 - [#1](https://github.com/anytizer/melody-editor-so.lmms/issues/1) Ctrl+F9 to control Host (LMMS) Playing.
 - Latchable push button for enabling live-write mode.
 - Obtain white icons for MeldoyEditor.

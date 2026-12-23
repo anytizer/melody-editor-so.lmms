@@ -15,6 +15,7 @@
 namespace lmms::melodyeditor
 {
 
+
 class ABCParser : public AbstractParser
 {
 public:
@@ -25,7 +26,8 @@ public:
 
 	void parse(const QString& string) override;
 
-	// Since we only write to piano roll, it's safe to write even if piano roll was previously changed
+	// Since we only write to piano roll,
+	// it is safe to write even if piano roll was previously changed
 	bool isSafeToWrite(const MidiClip* clipInPianoRoll, const std::vector<const Model*>& previous)
 	{
 		return std::find(previous.begin(), previous.end(), clipInPianoRoll) != previous.end();
@@ -36,6 +38,7 @@ public:
 private:
 	std::vector<Note> m_notes;
 };
+
 
 }
 

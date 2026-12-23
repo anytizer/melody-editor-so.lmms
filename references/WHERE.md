@@ -2,9 +2,11 @@
 
 The materials may be copyrighted. Linked here for references only.
 
+
 ## ALDA Notation System
 
 - [alda.io](https://alda.io/)
+
 
 ## ABC Notation System
 
@@ -30,11 +32,13 @@ The materials may be copyrighted. Linked here for references only.
   * How to host your tune collections in github
   * ...
 
+
 ## English
 
 * eg.: https://www.letternoteplayer.com/
 * eg.: https://easybreezypianotutorials.com/
 * eg.: https://hitxp.com/keyboard-music-notes/english-songs/
+
 
 ## Nepali | SARGAM
 
@@ -63,16 +67,19 @@ The materials may be copyrighted. Linked here for references only.
 
 ## Carnatic
 
+
 ### Notations
 
 * https://www.shivkumar.org/music/index.html
 * https://carnaticnotations.blogspot.com/
 * https://www.karnatik.com/lyrics.shtml (Lyrics)
 
+
 ### Some videos explaining how to write the notes
 
 * https://www.youtube.com/watch?v=Z0XXbU3NyLY - How to write carnatic notations
 * https://www.youtube.com/watch?v=kLopt9b66Dc - Rules For Writing Notation
+
 
 ### Educational Resources
 
@@ -84,6 +91,7 @@ The materials may be copyrighted. Linked here for references only.
 * https://www.melakarta.com/education.html
 * https://22shruti.com/
 * https://youtu.be/ipYLnhC5YDo | The science of music | Vidyadhar Oke | TEDxIITGandhinagar
+
 
 ## Others
 
@@ -101,3 +109,4 @@ The materials may be copyrighted. Linked here for references only.
   - [Info](https://youtu.be/7nbBSwopG-E)
   - https://kidscodecs.com/alda/
   - https://youtu.be/c5pCFtwO4j8 - Alda: A text based music composition language
+  

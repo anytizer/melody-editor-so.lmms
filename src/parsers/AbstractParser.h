@@ -32,7 +32,6 @@ struct SourcePos
 
 
 
-
 class ParserError : public std::runtime_error
 {
 public:
@@ -50,7 +49,6 @@ public:
 private:
 	SourcePos m_sourcePos;
 };
-
 
 
 
