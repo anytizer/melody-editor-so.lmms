@@ -15,20 +15,20 @@
 ## Step 1: Obtain the source code
 
 ```
-# some disk location
+# Some disk location
 cd /run/media/USER/DISK/path/to/
 
 
-# obtain the soruces
+# Obtain the sources
 git clone https://github.com/anytizer/melody-editor-so.lmms.git
 
 
-# to pull ABC-Parser
+# Pull ABC-Parser
 cd melody-editor-so.lmms
-git submodule update --init
+git submodule update --init --recursive --remote
 
 
-# setup
+# Setup
 cd [LMMS]/plugins
 ln -s /run/media/USER/DISK/path/to/[melody-editor-so.lmms] MelodyEditor
 ```
