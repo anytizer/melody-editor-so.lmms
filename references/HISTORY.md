@@ -1,10 +1,10 @@
 # Significant Changes (Monthly)
 
+
 ## 2026-12
 
 - Each parsers now refer to Strings class (Utilities.h) for constant literals.
-- Tested to compile under Windows settings too: Visual Studio 2026, Qt6.
-- Follow some hints at [this gist](https://gist.github.com/anytizer/a674f2d24cd91dd2ffc510963e1a241c).
+- Compiles with Qt6 under Ubuntu or Windows.
 
 
 ## 2026-06

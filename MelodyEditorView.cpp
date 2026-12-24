@@ -121,6 +121,7 @@ namespace lmms::gui
 		formatButton->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 		connect(formatButton, &QPushButton::clicked, this, &MelodyEditorView::formatNotes);
 
+		// Code deprecated: Rather follow file drop-ins.
 		// auto loadButton = new QPushButton("Import", this);
 		// loadButton->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 		// loadButton->setToolTip("Import notes into Piano-Roll");

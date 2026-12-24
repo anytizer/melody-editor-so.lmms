@@ -10,13 +10,9 @@ The materials may be copyrighted. Linked here for references only.
 
 ## ABC Notation System
 
-- [abc notation](https://abcnotation.com/)
-- https://abcnotation.com/wiki/abc:standard:v2.2
-- [Spend a lifetime browsing and following the links](https://abcmusicnotation.weebly.com/tunes.html).
-- https://trillian.mit.edu/~jc/cgi/abc/tunefind
+- [abc notation](https://abcnotation.com/) | [Wiki](https://abcnotation.com/wiki/abc:standard:v2.2)
 - [How to interpret abc music notation](http://www.lesession.co.uk/abc/abc_notation.htm)
-- https://www.folktunefinder.com/
-  - https://www.folktunefinder.com/tunes/85302
+- [Folk Tune Finder](https://www.folktunefinder.com/), [example](https://www.folktunefinder.com/tunes/85302)
 - [An ABC Library of Morris Tunes](https://www.ucolick.org/~sla/morris/music/abclib.html)
 - https://themorrisring.org/tradition/bledington
 - [ABC Player and Editor 3.0](https://abc.rectanglered.com/)
@@ -25,12 +21,6 @@ The materials may be copyrighted. Linked here for references only.
 - [ABC Tools / Transcription Tools](https://michaeleskin.com/abctools/abctools.html)
 - [ABC js quick editor](https://editor.drawthedots.com/)
 - [Javascript library for inserting music in the browser](https://docs.abcjs.net)
-- https://www.youtube.com/playlist?list=PLfRXRZpfgshJU-1rDD91AP1SF13VHYqbh
-  * How to get started with abc notation
-  * How to understand abc notation
-  * How to become an EasyABC virtuoso ... tips & tricks
-  * How to host your tune collections in github
-  * ...
 
 
 ## English
@@ -42,7 +32,9 @@ The materials may be copyrighted. Linked here for references only.
 
 ## Nepali | SARGAM
 
-* eg.: https://www.dalimamusic.com/
+* [Dalima Music](https://www.dalimamusic.com/)
+* [Prem Nepali's Tutorials](https://www.youtube.com/@PremNepali1988/videos)
+
 
 ## Virtual Piano
 
@@ -55,6 +47,7 @@ The materials may be copyrighted. Linked here for references only.
 * eg.: https://www.musipedia.org/js_piano.html
 * eg.: https://www.musipedia.org/draw_notes.html
 * eg.: https://www.letternoteplayer.com/
+
 
 ## Nashville Number System
 
@@ -70,9 +63,9 @@ The materials may be copyrighted. Linked here for references only.
 
 ### Notations
 
-* https://www.shivkumar.org/music/index.html
-* https://carnaticnotations.blogspot.com/
-* https://www.karnatik.com/lyrics.shtml (Lyrics)
+* [Carnatic Music Krithi](https://www.shivkumar.org/music/index.html)
+* [Carnatic Music Notations](https://carnaticnotations.blogspot.com/)
+* [karnATik Lyrics](https://www.karnatik.com/lyrics.shtml)
 
 
 ### Some videos explaining how to write the notes
@@ -93,7 +86,7 @@ The materials may be copyrighted. Linked here for references only.
 * https://youtu.be/ipYLnhC5YDo | The science of music | Vidyadhar Oke | TEDxIITGandhinagar
 
 
-## Others
+# #Others
 
 - Study/add more parsers and examples:
 - https://github.com/schollz/miti
@@ -109,4 +102,3 @@ The materials may be copyrighted. Linked here for references only.
   - [Info](https://youtu.be/7nbBSwopG-E)
   - https://kidscodecs.com/alda/
   - https://youtu.be/c5pCFtwO4j8 - Alda: A text based music composition language
-  

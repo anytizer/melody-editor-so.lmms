@@ -1,6 +1,12 @@
 # ALDA Parser
 
-[cheat-sheet](https://alda.io/cheat-sheet/) @ alda.io
+
+## About Alda:
+
+- [Alda-Lang](https://github.com/alda-lang/alda)
+- [cheat-sheet](https://alda.io/cheat-sheet/) @ alda.io
+- [More Discussions](https://www.reddit.com/r/alda/)
+
 
 ## Examples
 

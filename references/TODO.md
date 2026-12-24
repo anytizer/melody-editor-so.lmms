@@ -1,6 +1,7 @@
 # ToDos for MelodyEditor
 
 - Supply sample songs and notations for each parser engine.
+- Swap lyric line and notation line with ALT + Up/Down Arrow
 
 @see issues in GitHub for full ToDos.
 
@@ -24,7 +25,7 @@
 - Once notations file is loaded, the scrollbar does not behave better, even when set to appear always.
 - Change namespace from: lmms::melodyeditor to: lmms::plugins::melodyeditor
 - Wheel movement to control scrolling plus text zoom behaviour.
-- Apply F11 as widget's fullscreen to enter and exit.
+- ~~Apply F11 as widget's fullscreen to enter and exit. Scoped in LMMS itself.~~
 - Text mark as "incomplete" parsers like German and Numered to inform other developers.
 - Use tr() translate texts.
 - Replace all icons with proper notation system identifications, eg. ns-abc.
@@ -33,7 +34,7 @@
 ## Discuss
 
 - Reserve a namespace for this plugin, with the community polls to acquire global namespace under LMMS.
-- Rename Bhatkhande Parser to better name by its qualities. eg. Expressive Replacer.
+- Rename Bhatkhande Parser to better name by its qualities. eg. Macro Replacer.
 
 
 ## Difficult/Overlapping notes:

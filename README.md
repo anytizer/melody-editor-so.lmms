@@ -1,23 +1,43 @@
 # Melody Editor
 
-`MelodyEditor` is ONE-TIME data entry tool to build MIDI Clips in [LMMS](https://github.com/LMMS/lmms/)
-from written set of musical notations. This plugin is stable in [many aspects](references/HISTORY.md).
+Select your appropriate parser.
+Paste an existing notation in plain text format.
+Edit your melody:
+    - formatting
+    - commenting
+Update MIDI Clip.
+
+Thats it!
+
+
+`MelodyEditor` is designed to be multi purpose data entry tool to precisely build MIDI Clips in [LMMS](https://github.com/LMMS/lmms/). It accepts musical notations in humanly readable text format.
+
+You may reuse your .abc, .alda, and other file formats as well.
+
+This plugin is stable in [many aspects](references/HISTORY.md).
 But some parsers may be developing. Yet, they are functional to huge extent.
 
 
 ## How To Compile?
 
 Here are some instructions to [Compile MelodyEditor](references/LMMS.md) along with LMMS,
-like other regular plugins. Unfortunately, it is NOT the official plugin yet.
+like other regular plugins.
 
 Once compiled, you can open it from `Tools > Melody Editor`.
 
 
 ## How to get a help?
 
-- For support, please ask or tag: [@anytizer](https://github.com/anytizer/melody-editor-so.lmms/issues) or associated volunteers.
-- Also, your ideas to improve this plugin are welcome.
-- Let us know if you know of a different notations set to import.
+- Please ask or tag: [@anytizer](https://github.com/anytizer/melody-editor-so.lmms/issues) or any associated volunteers.
+- Bring your ideas to further improve this plugin.
+
+
+## But, I know different notation systems
+
+- eg. [chiptune music tracker](https://github.com/tildearrow/furnace)
+- eg. Virtual Piano Keyboard Notations
+- Piano Letter Notes
+- How to [write a parser that is compatible](references/PARSER.md) to Melody Editor?
 
 
 ## Notations Parsers
@@ -45,10 +65,27 @@ SARGAM Parser       | [Quick Manual](references/sargam/README.md)     | Hindusta
 - [Quick Manual](references/README.md) - how to write/format your notations?
 
 
-## "Esoteric" Plugin Feature
+## "Esoteric" Feature
 
-Not everyone needs it; but those who want it: want it desperately.
+Not everyone needs it; but those who want it: want it desperately for some reasons.
+
+
+### For example:
+
+- Restorage from existing and preserved melodies.
+- A teacher wants to teach a song; producing tutorials.
+- A music producer willing to store their notations in text format.
+- Let other people play your song on their own musical instruments; by publishing your notations.
+- Rapid Sketching & Brainstorming
+- Precision of data entry
+- Version Control
+- Accessibility; assist visually impraired musicians
+- Easy corrections
+- Easy File Sharing & Embedding into documents
+- Preview MIDIs if you are notations producer
+
 If you want to become a part of it, welcome! It came out of an experient.
-This is not yet an official plugin native to LMMS.
 
-Compile it yourself with LMMS.
+Unfortunately, this is NOT an official plugin artifact for LMMS.
+Nor there is a way to distribute shared libraries.
+So, you will have to build your own copy.

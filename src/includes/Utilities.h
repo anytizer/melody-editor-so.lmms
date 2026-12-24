@@ -58,6 +58,8 @@ namespace lmms::melodyeditor
     /**
      * File name extensions for dropping into editor.
      * Lower cases only.
+     * 
+     * @todo Apply .lrc
      */
     const QList<QString> MELODY_EXTENSIONS{"txt", "alda", "abc", "sargam"};
 
