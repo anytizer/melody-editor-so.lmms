@@ -5,20 +5,17 @@
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
-
-#include <QString>
-#include <QList>
-#include <QRegularExpression>
-
-#include "Note.h"
-#include "MidiClip.h"
-
-#include "../includes/Utilities.h"
 #include "SimpleParser.h"
 
+#include <QList>
+#include <QRegularExpression>
+#include <QString>
 
-namespace
-{
+#include "../includes/Utilities.h"
+#include "MidiClip.h"
+#include "Note.h"
+
+namespace {
 
 constexpr int DEFAULT_LENGTH = 48;
 constexpr int DEFAULT_OCTAVE = 5;
@@ -35,160 +32,181 @@ static const QRegularExpression NOTE_ATTRIBUTES("[#b]*[*.]*[- \t]*");
 static const QRegularExpression REST_ATTRIBUTES("[- \t]*");
 static const QRegularExpression UNTIL_END_OF_LINE("[^\\r\\n]+");
 
-
 //! Convert letter to a relative key
 int pianoKey(const char c)
 {
 	switch (c)
 	{
-	case 'C': case 'c': return 0;
-	case 'D': case 'd': return 2;
-	case 'E': case 'e': return 4;
-	case 'F': case 'f': return 5;
-	case 'G': case 'g': return 7;
-	case 'A': case 'a': return 9;
-	case 'B': case 'b': return 11;
-	
+	case 'C':
+	case 'c':
+		return 0;
+	case 'D':
+	case 'd':
+		return 2;
+	case 'E':
+	case 'e':
+		return 4;
+	case 'F':
+	case 'f':
+		return 5;
+	case 'G':
+	case 'g':
+		return 7;
+	case 'A':
+	case 'a':
+		return 9;
+	case 'B':
+	case 'b':
+		return 11;
+
 	// German: https://en.wikipedia.org/wiki/Helmholtz_pitch_notation
-	case 'H': case 'h': return 11;
-	
-	default: return -1;
+	case 'H':
+	case 'h':
+		return 11;
+
+	default:
+		return -1;
 	}
 }
 
 } // namespace
 
-
-namespace lmms::melodyeditor
-{
-
+namespace lmms::melodyeditor {
 
 void SimpleParser::parse(const QString& string)
 {
 	m_notes.clear();
 	m_chord.clear();
-	m_timePos = 0;
 	m_insideChord = false;
+	m_timePos = 0;
+	m_timePos_old = 0;
 
 	// Translate string from the selected dialect to English note names
 	QString translated = string;
-	for (const auto& [match, replacement]: m_dialect.replacements)
+	for (const auto& [match, replacement] : m_dialect.replacements)
 	{
 		translated.replace(match, replacement);
 	}
 
 	// Some extra translations
-	translated
-		.replace(ALTERNATIVE_OCTAVE_UP, OCTAVE_UP)
+	translated.replace(ALTERNATIVE_OCTAVE_UP, OCTAVE_UP)
 		.replace(ALTERNATIVE_STEP, STEP)
 		.replace("™", "#") // TradeMark => tivra ma => F#
 		.replace("।", "|")
 		.replace(QChar::ParagraphSeparator, "\n")
 		.replace("\r", "\n");
-	
+
 	// temporarily strip non-ascii characters
 	translated = translated.replace(QRegularExpression(QString("[^\\x00-\\x7F]")), "");
 
 	QStringList lines = translated.split('\n');
 	int lineNumber = 0;
-	for(QString line: lines)
+	for (QString line : lines)
 	{
 		++lineNumber;
-		if(line.startsWith('#'))
-			continue;
+		if (line.startsWith('#')) continue;
 
 		QRegularExpression re("\\s+"); // linear access
 		QStringList words = line.split(re, Qt::SkipEmptyParts);
 		int columnNumber = 0;
-		for(QString word: words)
+		for (QString word : words)
 		{
 			++columnNumber;
 
+			m_timePos_old = m_timePos; // save this point for ',' issues
+
+			int len = 0;
 			// @todo handle conditions for 1/4, 1/3, 1/2 of chords
-			if(word.contains(","))
+			if (word.contains(","))
 			{
-				int NOTE_LENGTH = DEFAULT_LENGTH / (1+word.count(","));
+				int chunks = word.count(",") + 1;
+				int NOTE_LENGTH = DEFAULT_LENGTH / chunks;
+
+				int used = 0;
 				QStringList notes = word.split(",");
-				for(QString note: notes)
+				for (QString note : notes)
 				{
-					process(note, NOTE_LENGTH, lineNumber, columnNumber);
+					// contain everything within a beat
+					int chunkTicks = process(note, NOTE_LENGTH, lineNumber, columnNumber);
+					used += chunkTicks;
+					m_timePos += chunkTicks;
+				}
+
+				// adjust by advancing to the next discrete value
+				if (used % DEFAULT_LENGTH != 0)
+				{
+					m_timePos += DEFAULT_LENGTH - used;
+					len = 0;
 				}
 			}
 			else
 			{
-				process(word, DEFAULT_LENGTH, lineNumber, columnNumber);
+				len = process(word, DEFAULT_LENGTH, lineNumber, columnNumber);
 			}
+
+			m_timePos += len; // advance
 		}
 	}
 }
 
-
-void SimpleParser::process(QString note, int NOTE_LENGTH, int lineNumber, int columnNumber)
+int SimpleParser::process(QString note, int NOTE_LENGTH, int lineNumber, int columnNumber)
 {
 	StringReader s = StringReader(note);
 	s.setAt(lineNumber, columnNumber);
 
 	char c = s.advance();
 
+	int totalProcessed = 0;
+
 	switch (c)
-	{	
+	{
 	case '|':
 	case '/':
 	case '\\':
 		break;
-	case '-':
-	{
-        if (m_insideChord)
-        {
-            if (!m_chord.empty())
-            {
-                for (auto& note : m_chord)
-                {
-                    note.setLength(note.length() + NOTE_LENGTH);
-                }
-                // We don't advance m_timePos here; it's handled when the chord ']' closes
-            }
-        }
-        else
-        {
-            // If not in a chord, extend the last note added to the list
-            if (!m_notes.empty())
-            {
-                auto& lastNote = m_notes.back();
-                lastNote.setLength(lastNote.length() + NOTE_LENGTH);
-                m_timePos += NOTE_LENGTH;
-            }
-            else
-            {
-                // If '-' is the very first character, treat it as a rest
-                m_timePos += NOTE_LENGTH;
-            }
-        }
-	    break;
-	}
-	case 'r': // @toodo fix match with RE Komal in SARGAM
-	case 'x':
-	case 'X':
-	{
-		m_timePos += NOTE_LENGTH;
+	case '-': {
+		if (m_insideChord)
+		{
+			if (!m_chord.empty())
+			{
+				for (auto& note : m_chord)
+				{
+					note.setLength(note.length() + NOTE_LENGTH);
+				}
+				// We don't advance m_timePos here; it's handled when the chord ']' closes
+			}
+		}
+		else
+		{
+			if (!m_notes.empty())
+			{
+				auto& lastNote = m_notes.back();
+				lastNote.setLength(lastNote.length() + NOTE_LENGTH);
+			}
+			totalProcessed = NOTE_LENGTH;
+		}
 		break;
 	}
-	case '#':
-	{
+	case 'r': // @todo fix match with RE Komal in SARGAM
+	case 'x':
+	case 'X': {
+		// m_timePos += NOTE_LENGTH;
+		totalProcessed = NOTE_LENGTH;
+		break;
+	}
+	case '#': {
 		// @todo needs testing
 		s.consume(UNTIL_END_OF_LINE);
 		break;
 	}
-	case '[':
-	{
+	case '[': {
 		if (m_insideChord) { throw ParserError(s.pos() + "cannot nest chords"); }
 		m_insideChord = true;
 		break;
 	}
-	case ']':
-    {
-        if (!m_insideChord) { throw ParserError(s.pos() + "unexpected ]"); }
-        m_insideChord = false;
+	case ']': {
+		if (!m_insideChord) { throw ParserError(s.pos() + "unexpected ]"); }
+		m_insideChord = false;
 
 		if (!m_chord.empty())
 		{
@@ -211,13 +229,10 @@ void SimpleParser::process(QString note, int NOTE_LENGTH, int lineNumber, int co
 
 		break;
 	}
-	default:
-	{
+	default: {
 		int key = pianoKey(c);
 
-		if (key == -1) {
-			throw ParserError(s.pos() + "unexpected character: " + c);
-		}
+		if (key == -1) { throw ParserError(s.pos() + "unexpected character: " + c); }
 
 		auto attribs = s.readString(NOTE_ATTRIBUTES);
 
@@ -232,20 +247,18 @@ void SimpleParser::process(QString note, int NOTE_LENGTH, int lineNumber, int co
 		auto& destination = m_insideChord ? m_chord : m_notes;
 		destination.emplace_back(NOTE_LENGTH, m_timePos, key);
 
-		if (!m_insideChord) {
-			m_timePos += NOTE_LENGTH;
-		}
+		if (!m_insideChord) { totalProcessed = NOTE_LENGTH; }
 	}
 
 	} // switch
-}
 
+	return totalProcessed;
+}
 
 std::vector<const Model*> SimpleParser::write(MidiClip* clipInPianoRoll)
 {
 	writeNotesToMidiClip(m_notes, clipInPianoRoll);
-	return { clipInPianoRoll };
+	return {clipInPianoRoll};
 }
-
 
 } // namespace lmms::melodyeditor

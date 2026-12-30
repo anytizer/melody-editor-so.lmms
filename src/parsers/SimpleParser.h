@@ -44,7 +44,7 @@ public:
 	std::vector<const Model*> write(MidiClip* clipInPianoRoll) override;
 
 private:
-	void process(QString note, int NOTE_LENGTH, int lineNumber, int columnNumber);
+	int process(QString note, int NOTE_LENGTH, int lineNumber, int columnNumber);
 
 	Dialect m_dialect;
 
@@ -52,9 +52,12 @@ private:
 	std::vector<Note> m_chord {};
 
 	StringReader m_reader;
-	TimePos m_timePos;
-	bool m_insideChord;
+	TimePos m_timePos = 0;
+	bool m_insideChord = false;
 	int m_lastLength = 0;
+
+	// some notes cause revert back
+	TimePos m_timePos_old = 0;
 };
 
 
