@@ -17,7 +17,8 @@
 namespace lmms::melodyeditor
 {
 
-struct MELODYEDITOR_EXPORT Dialect
+	// MELODYEDITOR_EXPORT
+struct Dialect
 {
 	QString name;
 	QString icon;

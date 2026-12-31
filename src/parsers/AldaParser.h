@@ -9,13 +9,16 @@
 #include "melodyeditor_export.h"
 #include "AbstractParser.h"
 
+#include <array>
 #include <map>
+#include <memory>
 #include <vector>
 
 #include <QRegularExpression>
 #include <QString>
 #include <QVariant>
 
+#include "../includes/Utilities.h"
 #include "Note.h"
 
 #include "StringReader.h"

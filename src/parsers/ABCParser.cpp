@@ -85,5 +85,14 @@ std::vector<const Model*> ABCParser::write(MidiClip* clipInPianoRoll)
 bool ABCParser::supportsClipImport()
 { return false; }
 
+QString ABCParser::importFromClip(const MidiClip*)
+{ return ""; }
+
+QString ABCParser::importFromSong()
+{ return ""; }
+
+bool ABCParser::supportsSongImport()
+{ return false; }
+
 
 } // namespace lmms::melodyeditor

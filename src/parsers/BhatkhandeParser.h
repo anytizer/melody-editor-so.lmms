@@ -10,6 +10,7 @@
 
 #include "../../melodyeditor_export.h"
 
+#include "../includes/Utilities.h"
 #include "Note.h"
 
 #include "AbstractParser.h"

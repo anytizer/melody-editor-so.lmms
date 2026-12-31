@@ -4,7 +4,7 @@
  * Copyright (c) 2026 Bimal Poudel <anytizer@users.noreply.github.com>
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
-//#include "../../melodyeditor_export.h"
+#include "../../melodyeditor_export.h"
 
 #include "SimpleParser.h"
 
@@ -268,7 +268,7 @@ std::vector<const Model*> SimpleParser::write(MidiClip* clipInPianoRoll)
 bool SimpleParser::supportsClipImport()
 { return false; }
 
-QString importFromClip(const MidiClip*)
+QString SimpleParser::importFromClip(const MidiClip*)
 { return ""; }
 
 QString SimpleParser::importFromSong() { return ""; }

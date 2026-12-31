@@ -88,7 +88,7 @@ QRegularExpressionMatch StringReader::match(const QRegularExpression& regex, boo
 	if (consume)
 	{
 		m_pos += m.capturedLength();
-		if (auto lastIndexOfNewline = m.captured().lastIndexOf('\n') != -1)
+		if (auto lastIndexOfNewline = m.captured().lastIndexOf('\n'); lastIndexOfNewline != -1)
 		{
 			// Update line and column - example:
 			// captured = "one\ntwo"

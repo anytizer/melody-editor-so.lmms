@@ -8,6 +8,8 @@
 #ifndef MELODY_EDITOR_ABC_PARSER_H
 #define MELODY_EDITOR_ABC_PARSER_H
 
+#include "../includes/Utilities.h"
+#include "MidiClip.h"
 #include "Note.h"
 #include "AbstractParser.h"
 

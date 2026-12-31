@@ -606,7 +606,7 @@ void NoteOrRestEvent::eval(Score& score, Part& part, int)
 	int key = v->keySig[m_noteNumber] + v->octave * KeysPerOctave;
 	if (key < 0 || key >= NumKeys)
 	{
-		score.warnings.append("key out of range: " + key);
+		score.warnings.append("key out of range: " + QString::number(key));
 		return;
 	}
 
@@ -1014,6 +1014,9 @@ bool AldaParser::supportsClipImport()
 { return false; }
 
 QString AldaParser::importFromClip(const MidiClip*)
+{ return ""; }
+
+QString AldaParser::importFromSong()
 { return ""; }
 
 bool AldaParser::supportsSongImport()

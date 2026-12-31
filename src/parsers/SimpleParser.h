@@ -24,7 +24,7 @@ namespace lmms::melodyeditor {
 class MELODYEDITOR_EXPORT SimpleParser : public AbstractParser
 {
 public:
-	explicit SimpleParser(Dialect const& dialect)
+	explicit SimpleParser(const Dialect& dialect)
 		: m_dialect(dialect)
 	{
 	}
