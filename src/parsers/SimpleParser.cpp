@@ -4,6 +4,7 @@
  * Copyright (c) 2026 Bimal Poudel <anytizer@users.noreply.github.com>
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
+//#include "../../melodyeditor_export.h"
 
 #include "SimpleParser.h"
 
@@ -12,6 +13,7 @@
 #include <QString>
 
 #include "../includes/Utilities.h"
+#include "lmms_export.h"
 #include "MidiClip.h"
 #include "Note.h"
 
@@ -79,7 +81,6 @@ void SimpleParser::parse(const QString& string)
 	m_chord.clear();
 	m_insideChord = false;
 	m_timePos = 0;
-	m_timePos_old = 0;
 
 	// Translate string from the selected dialect to English note names
 	QString translated = string;
@@ -113,9 +114,6 @@ void SimpleParser::parse(const QString& string)
 		{
 			++columnNumber;
 
-			m_timePos_old = m_timePos; // save this point for ',' issues
-
-			int len = 0;
 			// @todo handle conditions for 1/4, 1/3, 1/2 of chords
 			if (word.contains(","))
 			{
@@ -131,20 +129,22 @@ void SimpleParser::parse(const QString& string)
 					used += chunkTicks;
 					m_timePos += chunkTicks;
 				}
+				//len = used;
 
 				// adjust by advancing to the next discrete value
+				// to fix the division imperfections
 				if (used % DEFAULT_LENGTH != 0)
 				{
 					m_timePos += DEFAULT_LENGTH - used;
-					len = 0;
+					//len = 0;
 				}
 			}
 			else
 			{
-				len = process(word, DEFAULT_LENGTH, lineNumber, columnNumber);
+				m_timePos += process(word, DEFAULT_LENGTH, lineNumber, columnNumber);
 			}
 
-			m_timePos += len; // advance
+			//m_timePos += len; // advance
 		}
 	}
 }
@@ -173,7 +173,8 @@ int SimpleParser::process(QString note, int NOTE_LENGTH, int lineNumber, int col
 				{
 					note.setLength(note.length() + NOTE_LENGTH);
 				}
-				// We don't advance m_timePos here; it's handled when the chord ']' closes
+				// We don't advance m_timePos here;
+				// It is handled when the chord ']' closes
 			}
 		}
 		else
@@ -210,7 +211,7 @@ int SimpleParser::process(QString note, int NOTE_LENGTH, int lineNumber, int col
 
 		if (!m_chord.empty())
 		{
-			int chordLength = 0;
+			int chordLength = 0; // NOTE_LENGTH;
 			for (const auto& note : m_chord)
 			{
 				chordLength = qMax(chordLength, (int)note.length());
@@ -222,9 +223,11 @@ int SimpleParser::process(QString note, int NOTE_LENGTH, int lineNumber, int col
 				note.setLength(chordLength);
 			}
 
-			m_timePos += chordLength;
+			//m_timePos += chordLength;
 			std::move(m_chord.begin(), m_chord.end(), std::back_inserter(m_notes));
 			m_chord.clear();
+
+			totalProcessed = chordLength;
 		}
 
 		break;
@@ -255,10 +258,24 @@ int SimpleParser::process(QString note, int NOTE_LENGTH, int lineNumber, int col
 	return totalProcessed;
 }
 
+
 std::vector<const Model*> SimpleParser::write(MidiClip* clipInPianoRoll)
 {
 	writeNotesToMidiClip(m_notes, clipInPianoRoll);
 	return {clipInPianoRoll};
 }
+
+bool SimpleParser::supportsClipImport()
+{ return false; }
+
+QString importFromClip(const MidiClip*)
+{ return ""; }
+
+QString SimpleParser::importFromSong() { return ""; }
+
+bool SimpleParser::supportsSongImport() { return false; }
+
+
+
 
 } // namespace lmms::melodyeditor

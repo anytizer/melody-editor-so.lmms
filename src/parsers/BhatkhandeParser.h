@@ -7,6 +7,9 @@
 
 #pragma once
 
+
+#include "../../melodyeditor_export.h"
+
 #include "Note.h"
 
 #include "AbstractParser.h"
@@ -241,16 +244,17 @@ private:
 };
 
 
-class BhatkhandeParser : public AbstractParser
+class MELODYEDITOR_EXPORT BhatkhandeParser : public AbstractParser
 {
 public:
-    // @todo dialects
-    BhatkhandeParser();
+	explicit BhatkhandeParser() = default;
+	~BhatkhandeParser() {}
+
 
     QString name() const override { return MelodyEditorStrings::bhatkhande; }
-    std::string icon() const override { return "ns-bhatkhande"; }
-    QString help() const override { return ""; } // @todo
-    QString logMessages() const override { return ""; }  // @todo?
+    QString icon() const override { return "ns-bhatkhande"; }
+	QString help() const override { return "TODO"; }
+    QString logMessages() const override { return ""; }
 
     bool isSafeToWrite(const MidiClip* clipInPianoRoll,
                        const std::vector<const Model*>& previouslyChanged) override;
@@ -258,6 +262,13 @@ public:
     void parse(const QString& string) override;
 
     std::vector<const Model*> write(MidiClip* clipInPianoRoll) override;
+
+	QString importFromSong() override;
+	QString importFromClip(const MidiClip*) override;
+
+	bool supportsSongImport() override;
+
+	bool supportsClipImport() override;
 
 private:
     BhatkhandeParserPrivate m_parser;

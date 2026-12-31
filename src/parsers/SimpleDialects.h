@@ -7,20 +7,29 @@
 
 #pragma once
 
-#include "../includes/Utilities.h"
-
-#include <vector>
 #include <QString>
+#include <vector>
 
+#include "../../melodyeditor_export.h"
+#include "../includes/Utilities.h"
+#include "lmms_export.h"
 
 namespace lmms::melodyeditor
 {
 
-struct Dialect
+struct MELODYEDITOR_EXPORT Dialect
 {
 	QString name;
-	std::string icon;
+	QString icon;
+
 	std::vector<std::pair<QString, QString>> replacements;
+
+	Dialect(QString _name, QString _icon, std::vector<std::pair<QString, QString>> _replacements)
+		: name(std::move(_name))
+		, icon(std::move(_icon))
+		, replacements(std::move(_replacements))
+	{
+	}
 };
 
 /**
@@ -47,9 +56,7 @@ struct Dialect
  *
  * @todo Flats are not parsed. Rather use sharps only.
  */
-const Dialect ENGLISH_DIALECT = {
-	MelodyEditorStrings::english,
-	"ns-english",
+const Dialect ENGLISH_DIALECT = Dialect(MelodyEditorStrings::english, "ns-english",
 	{
 		{"-1", "....."}, // @todo: Possibly does not support | requires testing
 		{"0", "...."},
@@ -62,14 +69,11 @@ const Dialect ENGLISH_DIALECT = {
 		{"7", "***"},
 		{"8", "****"},
 		{"9", "*****"},
-	}
-};
+	});
 
 // @todo Temporarily disabled. Testing required.
 // Notations MUST be numerated.
-const Dialect CARNATIC_DIALECT = {
-	MelodyEditorStrings::carnatic,
-	"ns-carnatic",
+const Dialect CARNATIC_DIALECT = Dialect(MelodyEditorStrings::carnatic, "ns-carnatic",
 	{
 		{"S", "C"},
 		{"R1", "C#"},
@@ -105,9 +109,7 @@ const Dialect CARNATIC_DIALECT = {
 		{"Ṡ", "S*"},
 		{"Ṡ", "S*"},
 		{"’", "*"},
-	}
-};
-
+	});
 /**
  * @todo Reuse data from PianoRoll
  * @todo Use find-replace dataset
@@ -120,9 +122,7 @@ const Dialect CARNATIC_DIALECT = {
  * @todo Find an alternative way to replace strings sequentially
  * @see https://stackoverflow.com/questions/12048256/
  */
-const Dialect HINDUSTANI_DIALECT = {
-	MelodyEditorStrings::hindustani,
-	"ns-hindustani",
+const Dialect HINDUSTANI_DIALECT = Dialect(MelodyEditorStrings::hindustani, "ns-hindustani",
 	{
 		// Replace characters not used in SARGAM
 		{"a", ""},
@@ -131,15 +131,15 @@ const Dialect HINDUSTANI_DIALECT = {
 		{"E", ""}, // Not a key name
 		{"i", ""},
 		{"I", ""},
-		//notes.replace("h", ""); // Dha => h part
-		//notes.replace("ha", ""); // dha
-		//notes.replace("HA", ""); // DHA
+		// notes.replace("h", ""); // Dha => h part
+		// notes.replace("ha", ""); // dha
+		// notes.replace("HA", ""); // DHA
 		{"h", ""}, // dha
 		{"H", ""}, // dha
 		{"u", ""}, // ru
 
 		{"(K)", "(k)"}, // komal | flat
-		// r(k) => R(K) => r
+						// r(k) => R(K) => r
 
 		// to sargam standards - multi letters
 		{"s", "S"},
@@ -208,10 +208,10 @@ const Dialect HINDUSTANI_DIALECT = {
 		{"dha", "d"},
 		{"Dha", "D"},
 		{"धै", "D"},
-		{"ध॒", "d"}, // colliding with D?
+		{"ध॒", "d"},	 // colliding with D?
 		{"ध़", "D."}, // lower octave? or komal?
 		{"ध़", "D."}, // lower octave? or komal?
-		{"ध", "D"}, // colliding D?
+		{"ध", "D"},	 // colliding D?
 		{"d(k)", "d"},
 		{"D(k)", "d"},
 		////////////////////////
@@ -246,7 +246,6 @@ const Dialect HINDUSTANI_DIALECT = {
 		{"n+", "A#"},
 		{"N+", "B"},
 		{"##", "#"}, // MA' => F## => F#
-	}
-};
+});
 
-}
+} // namespace lmms::melodyeditor

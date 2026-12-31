@@ -7,25 +7,32 @@
 
 #pragma once
 
-#include "Note.h"
-
 #include "../includes/Utilities.h"
 #include "AbstractParser.h"
+#include "Note.h"
 #include "SimpleDialects.h"
 #include "StringReader.h"
 
+#include "lmms_export.h"
+#include "../../melodyeditor_export.h"
 
-namespace lmms::melodyeditor
-{
+namespace lmms::melodyeditor {
 
-
-class SimpleParser : public AbstractParser
+/**
+ *
+ */
+class MELODYEDITOR_EXPORT SimpleParser : public AbstractParser
 {
 public:
-	SimpleParser(const Dialect& dialect) : m_dialect(dialect) {}
+	explicit SimpleParser(Dialect const& dialect)
+		: m_dialect(dialect)
+	{
+	}
+
+	~SimpleParser() {}
 
 	QString name() const override { return m_dialect.name; }
-	std::string icon() const override { return m_dialect.icon; }
+	QString icon() const override { return m_dialect.icon; }
 	QString help() const override { return "TODO"; }
 	QString logMessages() const override { return ""; }
 
@@ -43,22 +50,28 @@ public:
 
 	std::vector<const Model*> write(MidiClip* clipInPianoRoll) override;
 
+	bool supportsClipImport() override;
+
+	QString importFromSong() override;
+
+	bool supportsSongImport();
+
+	QString importFromClip(const MidiClip*) override;
+
+	const TimePos at() { return m_timePos; }
+
 private:
 	int process(QString note, int NOTE_LENGTH, int lineNumber, int columnNumber);
 
 	Dialect m_dialect;
 
-	std::vector<Note> m_notes {};
-	std::vector<Note> m_chord {};
+	std::vector<Note> m_notes{};
+	std::vector<Note> m_chord{};
 
 	StringReader m_reader;
 	TimePos m_timePos = 0;
 	bool m_insideChord = false;
 	int m_lastLength = 0;
-
-	// some notes cause revert back
-	TimePos m_timePos_old = 0;
 };
 
-
-}
+} // namespace lmms::melodyeditor

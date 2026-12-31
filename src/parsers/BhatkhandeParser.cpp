@@ -4,7 +4,6 @@
  * Copyright (c) 2026 Bimal Poudel <anytizer@users.noreply.github.com>
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
-
 #include "../includes/Utilities.h"
 #include "BhatkhandeParser.h"
 
@@ -644,10 +643,10 @@ double BhatkhandeEvaluator::evalTuple(const Node& tuple, double pos, double step
 
 // --------------- PARSER PUBLIC API ---------------
 
-BhatkhandeParser::BhatkhandeParser()
-    : m_parser()
-{
-}
+//BhatkhandeParser::BhatkhandeParser()
+//    : m_parser()
+//{
+//}
 
 void BhatkhandeParser::parse(const QString& string)
 {
@@ -681,6 +680,17 @@ std::vector<const Model*> BhatkhandeParser::write(MidiClip* clipInPianoRoll)
     return {static_cast<Model*>(clipInPianoRoll)};
 }
 
+QString BhatkhandeParser::importFromClip(const MidiClip*)
+{ return ""; };
+
+QString BhatkhandeParser::importFromSong()
+{ return ""; }
+
+bool BhatkhandeParser::supportsSongImport()
+{ return false; }
+
+bool BhatkhandeParser::supportsClipImport()
+{ return false; }
 
 
 } // namespace lmms::melodyeditor

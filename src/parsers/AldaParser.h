@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include "melodyeditor_export.h"
 #include "AbstractParser.h"
 
 #include <map>
@@ -204,17 +205,33 @@ struct Score
 //
 
 
-class AldaParser : public AbstractParser
+class MELODYEDITOR_EXPORT AldaParser : public AbstractParser
 {
 public:
+	explicit AldaParser() {}
+	~AldaParser() {}
+
 	QString name() const override { return MelodyEditorStrings::alda; }
-	std::string icon() const override { return "ns-alda"; }
+	QString icon() const override { return "ns-alda"; }
 	QString help() const override { return "TODO"; }
 	QString logMessages() const override { return m_score.warnings.join("\n"); }
 
 	void parse(const QString& string) override;
 	bool isSafeToWrite(const MidiClip* clipInPianoRoll, const std::vector<const Model*>& previouslyChanged);
 	std::vector<const Model*> write(MidiClip* clipInPianoRoll) override;
+
+	QString importFromSong() override;
+
+	bool supportsSongImport() override;
+
+
+
+	bool supportsClipImport() override;
+
+	QString importFromClip(const MidiClip*) override;
+
+	//virtual bool supportsClipImport() override;
+	//virtual bool supportsSongImport() override;
 
 private:
 	//! Read part definition and return a list of Part names

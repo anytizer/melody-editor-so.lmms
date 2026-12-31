@@ -16,12 +16,15 @@ namespace lmms::melodyeditor
 {
 
 
-class ABCParser : public AbstractParser
+class MELODYEDITOR_EXPORT ABCParser : public AbstractParser
 {
 public:
+	explicit ABCParser() = default;
+	~ABCParser() {}
+
 	QString name() const override { return MelodyEditorStrings::abc; } // "ABC Notation (.abc)";
-	std::string icon() const override { return "ns-abc"; }
-	QString help() const override { return ""; }
+	QString icon() const override { return "ns-abc"; }
+	QString help() const override { return "TODO"; }
 	QString logMessages() const override { return ""; }
 
 	void parse(const QString& string) override;
@@ -33,10 +36,17 @@ public:
 		return std::find(previous.begin(), previous.end(), clipInPianoRoll) != previous.end();
 	}
 
+
 	std::vector<const Model*> write(MidiClip* clipInPianoRoll) override;
+	//! Generate a string representation of the given MidiClip
+	QString importFromClip(const MidiClip*) override;
+	//override;
+	bool supportsClipImport() override;
+	QString importFromSong() override;
+	bool supportsSongImport() override;
 
 private:
-	std::vector<Note> m_notes;
+	std::vector<Note> m_notes = {};
 };
 
 

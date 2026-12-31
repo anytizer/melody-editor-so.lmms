@@ -21,16 +21,10 @@
 #include "MidiClip.h"
 #include "Song.h"
 
-#include "../includes/Utilities.h"
 
+namespace lmms::melodyeditor {
 
-namespace lmms::melodyeditor
-{
-
-
-namespace
-{
-
+namespace {
 
 static const QRegularExpression ATTRIBUTE("[\\w-]+");
 static const QRegularExpression FLOAT("\\d+[.]");
@@ -240,47 +234,46 @@ static const std::map<QString, int> SOUNDFONT_PATCH_NAMES{
 	{"applause", 126},
 	{"gunshot", 127},
 	{"gun-shot", 127},
-	};
-
-
-
+};
 
 bool inRange(int i, const RepeatRanges& ranges)
 {
 	if (ranges.empty()) { return true; }
 
-	for (const auto& [first, last]: ranges)
+	for (const auto& [first, last] : ranges)
 	{
 		if (first <= i && i <= last) { return true; }
 	}
 	return false;
 }
 
-
 int toTicks(float bars)
-{
-	return static_cast<int>(std::round(DefaultTicksPerBar * bars));
-}
-
+{ return static_cast<int>(std::round(DefaultTicksPerBar * bars)); }
 
 int noteNumber(char c)
 {
 	switch (c)
 	{
-	case 'c': return 0;
-	case 'd': return 1;
-	case 'e': return 2;
-	case 'f': return 3;
-	case 'g': return 4;
-	case 'a': return 5;
-	case 'b': return 6;
-	default: return -1;
+	case 'c':
+		return 0;
+	case 'd':
+		return 1;
+	case 'e':
+		return 2;
+	case 'f':
+		return 3;
+	case 'g':
+		return 4;
+	case 'a':
+		return 5;
+	case 'b':
+		return 6;
+	default:
+		return -1;
 	}
 }
 
-
 } // end of anonymous namespace
-
 
 
 
@@ -1012,5 +1005,18 @@ std::vector<const Model*> AldaParser::write(MidiClip* clipInPianoRoll)
 
 	return changedClips;
 }
+
+
+
+
+
+bool AldaParser::supportsClipImport()
+{ return false; }
+
+QString AldaParser::importFromClip(const MidiClip*)
+{ return ""; }
+
+bool AldaParser::supportsSongImport()
+{ return false; }
 
 }

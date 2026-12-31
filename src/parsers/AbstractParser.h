@@ -11,6 +11,9 @@
 #include <vector>
 #include <QString>
 
+#include "lmms_export.h"
+#include "../../melodyeditor_export.h"
+
 namespace lmms
 {
 class MidiClip;
@@ -52,17 +55,17 @@ private:
 
 
 
-class AbstractParser
+class MELODYEDITOR_EXPORT AbstractParser
 {
     public:
         AbstractParser() = default;
-        virtual ~AbstractParser() = default;
+		~AbstractParser() = default;
 
         //! Display name
         virtual QString name() const = 0;
 
 		//! Icon name
-        virtual std::string icon() const = 0;
+        virtual QString icon() const = 0;
 
 		//! Documentation for the Help button
 		virtual QString help() const = 0;
@@ -107,12 +110,12 @@ class AbstractParser
 		virtual std::vector<const Model*> write(MidiClip* clipInPianoRoll) = 0;
 
         //! Generate a string representation of the given MidiClip
-        virtual QString importFromClip(const MidiClip*) { return {}; }
-		virtual bool supportsClipImport() { return false; }
+		virtual QString importFromClip(const MidiClip*) = 0;
+		virtual bool supportsClipImport() = 0;
 
         //! Generate a string representation of the whole Song
-        virtual QString importFromSong() { return {}; }
-		virtual bool supportsSongImport() { return false; }
+		virtual QString importFromSong() = 0;
+		virtual bool supportsSongImport() = 0;
     };
 
 }

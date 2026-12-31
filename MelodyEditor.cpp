@@ -18,6 +18,7 @@
 #include "ComboBoxModel.h"
 #include "embed.h"
 #include "plugin_export.h"
+#include "melodyeditor_export.h"
 
 #include "src/includes/Utilities.h"
 #include "src/parsers/AbstractParser.h"
@@ -57,12 +58,12 @@ extern "C"
 MelodyEditor::MelodyEditor()
 	: ToolPlugin(&melodyeditor_plugin_descriptor, nullptr)
 	, m_parsers{
-		new ABCParser(),
-		new AldaParser(),
-		new BhatkhandeParser(),
+		//new ABCParser(),
+		//new AldaParser(),
+		//new BhatkhandeParser(),
 		new SimpleParser(ENGLISH_DIALECT),
 		new SimpleParser(HINDUSTANI_DIALECT),
-		// new SimpleParser(CARNATIC_DIALECT)
+		new SimpleParser(CARNATIC_DIALECT)
 	}
 	, m_parserModel(new ComboBoxModel(this, "Parser"))
 	, m_liveCodingModel(new BoolModel(true, this, "Live Coding"))
@@ -74,7 +75,7 @@ MelodyEditor::MelodyEditor()
 
 	for(auto parser : m_parsers)
 	{
-		auto icon = std::make_unique<PluginPixmapLoader>(parser->icon());
+		auto icon = std::make_unique<PluginPixmapLoader>(parser->icon().toStdString());
 		m_parserModel->addItem(parser->name(), std::move(icon));
 	}
 
