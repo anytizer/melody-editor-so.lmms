@@ -21,8 +21,10 @@
 #include <QPlainTextEdit>
 #include <QSplitter>
 #include <QColor>
+#include <QPointer>
 #include <QSlider>
 
+#include "DataFile.h"
 #include "MelodyEditor.h"
 #include "MelodyEditorView.h"
 #include "MelodyEditorTextArea.h"
@@ -31,10 +33,10 @@
 
 #include "ComboBox.h"
 #include "FileDialog.h"
-#include "Song.h"
-#include "GuiApplication.h"
-#include "PianoRoll.h"
 #include "PatternStore.h"
+#include "Song.h"
+#include "StringPairDrag.h"
+#include "GuiApplication.h"
 
 using lmms::gui::melodyeditor::MelodyEditorTextArea;
 using lmms::melodyeditor::MIN_FONTSIZE;
@@ -53,9 +55,6 @@ namespace lmms::gui
 		this->setWindowTitle(MelodyEditorStrings::name); // "Melody Editor (Text Based)" // optional | overrides
 		this->setAcceptDrops(true);
 		this->setMinimumSize(600, 400);
-
-		connect(getGUI()->pianoRoll(), &PianoRollWindow::currentMidiClipChanged, this, &MelodyEditorView::setClipFromPianoRoll);
-		this->setClipFromPianoRoll();
 
 		this->textArea = new MelodyEditorTextArea();
 		this->textArea->setDocument(m_plugin->m_document);
@@ -92,21 +91,22 @@ namespace lmms::gui
 		p.setColor(QPalette::Text, QColor("#e895c1"));
 		errorBox->setPalette(p);
 
-		QPushButton* writeButton = new QPushButton("Live Coding", this);
-		writeButton->setToolTip("Write notes to Piano Roll");
-		writeButton->setFixedHeight(buttonHeight);
-		writeButton->setCheckable(true);
-		writeButton->setChecked(m_plugin->m_liveCodingModel->value());
-		writeButton->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-		writeButton->setStyleSheet("QPushButton:checked { background-color: #276a90; border-style: inset; }");
-		connect(writeButton, &QPushButton::toggled, m_plugin, [this](bool checked){
+		m_connectButton = new ConnectButton(this, m_plugin);
+		m_connectButton->setFixedHeight(buttonHeight);
+		m_connectButton->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+
+		m_writeButton = new QPushButton("Live coding", this);
+		m_writeButton->setToolTip("Automatically write notes to clip");
+		m_writeButton->setFixedHeight(buttonHeight);
+		m_writeButton->setCheckable(true);
+		m_writeButton->setChecked(m_plugin->m_liveCodingModel->value());
+		m_writeButton->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+		m_writeButton->setStyleSheet("QPushButton:checked { background-color: #276a90; border-style: inset; }");
+		// Use clicked instead of toggled, to only react to the user and not to setChecked()
+		connect(m_writeButton, &QPushButton::clicked, m_plugin, [this](bool checked){
 			m_plugin->m_liveCodingModel->setValue(checked);
-			if (checked)
-			{
-				// also parse immediately, once; when checked status changed
-				// @todo pass writingNow as parameter to parse().
-				m_plugin->parse();
-			}
+			// Also parse immediately when turned on (does nothing when turned off)
+			m_plugin->parse();
 		});
 
 		auto openButton = new QPushButton("Open", this);
@@ -129,15 +129,21 @@ namespace lmms::gui
 		// //connect(loadButton, &QPushButton::clicked, m_plugin, &MelodyEditor::importFromClip);
 		// connect(loadButton, &QPushButton::clicked, m_plugin, &MelodyEditor::parse);
 		
-		auto updateButton = new QPushButton("Update", this);		
-		updateButton->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-		updateButton->setToolTip("Update Piano-Roll");
-		updateButton->setFixedHeight(buttonHeight);
-		//connect(updateButton, &QPushButton::clicked, m_plugin, &MelodyEditorView::playSelectedNotes);
-		connect(updateButton, &QPushButton::clicked, m_plugin, [this]{
-			QString notations = this->getSelectedNotations();
-			m_plugin->parseNotations(notations);
-		});
+		auto updateButtons = [this](MidiClip* clip){
+			bool hasClip = clip != nullptr;
+			m_connectButton->setText(hasClip ? "Connected" : "Drag to track");
+			m_connectButton->setToolTip(hasClip
+				? "Drag this to a track to connect it to another clip"
+				: "Drag this to a track to connect it to a clip");
+			m_connectButton->setStyleSheet(hasClip
+				? ""
+				: "QPushButton { background-color: #276a90; border-style: inset; }");
+			m_writeButton->setChecked(m_plugin->m_liveCodingModel->value());
+		};
+		// The receiver must not be `this`, because Plugin::createView() calls setModel() which
+		// disconnects all signals going from the plugin to this widget
+		connect(m_plugin, &MelodyEditor::clipChanged, m_connectButton, updateButtons);
+		updateButtons(m_plugin->midiClip());
 
 		auto mainLayout = new QVBoxLayout(this);
 		auto sliderLayout = new QHBoxLayout(nullptr);
@@ -151,11 +157,11 @@ namespace lmms::gui
 		sliderLayout->addWidget(zoomSlider);
 		languageLayout->addWidget(languageLabel);
 		languageLayout->addWidget(languageBox);
-		buttonLayout->addWidget(writeButton);
+		buttonLayout->addWidget(m_writeButton);
 		buttonLayout->addWidget(openButton);
 		buttonLayout->addWidget(formatButton);
 		//buttonLayout->addWidget(loadButton);
-		buttonLayout->addWidget(updateButton);
+		buttonLayout->addWidget(m_connectButton);
 		mainLayout->addLayout(sliderLayout);
 		mainLayout->addLayout(languageLayout);
 		mainLayout->addWidget(splitter);
@@ -177,37 +183,6 @@ namespace lmms::gui
 			pw->adjustSize();
 		}
 	}
-
-
-	//! Hacky way to get a writable MidiClip pointer from PianoRollWindow
-	void MelodyEditorView::setClipFromPianoRoll()
-	{
-		const MidiClip* currentMidiClip = getGUI()->pianoRoll()->currentMidiClip();
-
-		const auto trackContainers = std::initializer_list<TrackContainer*>{
-			Engine::getSong(),
-			Engine::patternStore(),
-		};
-
-		for (auto* trackContainer: trackContainers)
-		{
-			for (auto* track: trackContainer->tracks())
-			{
-				if (track->type() != Track::Type::Instrument) { continue; }
-				for (auto* clip: track->getClips())
-				{
-					if (static_cast<const MidiClip*>(clip) == currentMidiClip)
-					{
-						m_plugin->setMidiClip(static_cast<MidiClip*>(clip));
-						return;
-					}
-				}
-			}
-		}
-		m_plugin->setMidiClip(nullptr);
-		m_plugin->m_log->clear();
-	}
-
 
 	void MelodyEditorView::openNotationsFileSelector()
 	{
@@ -276,5 +251,113 @@ namespace lmms::gui
 			}
 		}
 	}
+
+
+
+
+ConnectButton::ConnectButton(QWidget* parent, MelodyEditor* plugin)
+	: QPushButton(parent)
+	, m_plugin(plugin)
+{
+}
+
+
+
+void ConnectButton::mousePressEvent(QMouseEvent* event)
+{
+	if (event->button() == Qt::LeftButton) { m_dragStart = event->pos(); }
+	QPushButton::mousePressEvent(event);
+
+}
+
+
+
+void ConnectButton::mouseMoveEvent(QMouseEvent* event)
+{
+	if (!(event->buttons() & Qt::LeftButton)) { return; }
+	if (m_dragStart.isNull() || (event->pos() - m_dragStart).manhattanLength() < 10) { return; }
+	beginDragDrop();
+}
+
+
+
+void ConnectButton::mouseReleaseEvent(QMouseEvent* event)
+{
+	m_dragStart = {};
+	QPushButton::mouseReleaseEvent(event);
+}
+
+
+
+void ConnectButton::beginDragDrop()
+{
+	// Create empty clip clipboard data
+	// (Copied from ClipView)
+	DataFile dataFile( DataFile::Type::DragNDropData );
+	QDomElement clipParent = dataFile.createElement("clips");
+	QDomElement clipElement = dataFile.createElement("clip");
+	clipElement.setAttribute( "trackIndex", 0 );
+	clipElement.setAttribute( "trackType", static_cast<int>(Track::Type::Instrument));
+	clipElement.setAttribute( "trackName", "MelodyEditor" );
+	clipParent.appendChild( clipElement );
+	dataFile.content().appendChild( clipParent );
+
+	const auto trackContainers = std::vector<TrackContainer*>{
+		Engine::getSong(),
+		Engine::patternStore(),
+	};
+
+	// Go through all tracks in the project, connect a callback that will detect where the clip is dropped
+	// Only remember the clip here, don't use it until the drop is finished: a new clip is not fully
+	// constructed when clipAdded is emitted, and writing to a clip triggers dataChanged again.
+
+	QPointer<Clip> droppedClip;
+	std::vector<QMetaObject::Connection> connections;
+	for (auto* trackContainer: trackContainers)
+	{
+		for (auto* track: trackContainer->tracks())
+		{
+			if (track->type() != Track::Type::Instrument) { continue; }
+
+			connections.push_back(
+				connect(track, &Track::clipAdded, this, [&droppedClip](Clip* clip) {
+					droppedClip = clip;
+				})
+			);
+
+			for (auto* clip: track->getClips())
+			{
+				connections.push_back(
+					connect(clip, &Clip::dataChanged, this, [&droppedClip, clip]{
+						droppedClip = clip;
+					})
+				);
+			}
+		}
+	}
+
+	QPixmap thumbnail = grab().scaled(128, 128, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+
+	// Will block here until dropped
+	new StringPairDrag(
+		QString("clip_%1").arg(static_cast<int>(Track::Type::Instrument)),
+		dataFile.toString(),
+		thumbnail,
+		this
+	);
+
+	// Remove the callbacks
+	for (auto& conn : connections)
+	{
+		disconnect(conn);
+	}
+
+	// The drag swallows the mouse release event, so reset the button manually
+	m_dragStart = {};
+	setDown(false);
+
+	// Instrument tracks only contain MidiClips
+	if (droppedClip) { m_plugin->setMidiClip(static_cast<MidiClip*>(droppedClip.data())); }
+}
 
 } // namespace lmms::gui

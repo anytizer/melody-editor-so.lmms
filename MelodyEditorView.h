@@ -7,18 +7,24 @@
 
 #pragma once
 
+#include <QPushButton>
+
 #include "ToolPluginView.h"
 
 #include "MelodyEditorTextArea.h"
 
 namespace lmms
 {
+	class BoolModel;
+	class MidiClip;
 	class MelodyEditor;
 }
 
 namespace lmms::gui
 {
 	using lmms::gui::melodyeditor::MelodyEditorTextArea;
+
+	class ConnectButton;
 
 	class MelodyEditorView : public ToolPluginView
 	{
@@ -33,12 +39,35 @@ namespace lmms::gui
 			
 		public slots:
 			void openNotationsFileSelector();
-			void setClipFromPianoRoll();
+
 			void formatNotes();
 			QString getSelectedNotations();
 		
 		protected:
 			void keyPressEvent(QKeyEvent* event) override;
+
+		private:
+			ConnectButton* m_connectButton;
+			QPushButton* m_writeButton;
+	};
+
+
+	class ConnectButton : public QPushButton
+	{
+		Q_OBJECT
+	public:
+		ConnectButton(QWidget* parent, MelodyEditor* plugin);
+
+	protected:
+		void mousePressEvent(QMouseEvent* event) override;
+		void mouseMoveEvent(QMouseEvent* event) override;
+		void mouseReleaseEvent(QMouseEvent* event) override;
+
+	private:
+		void beginDragDrop();
+
+		MelodyEditor* m_plugin;
+		QPoint m_dragStart;
 	};
 
 } // namespace lmms::gui
