@@ -11,9 +11,6 @@
 #include <vector>
 #include <QString>
 
-#include "lmms_export.h"
-#include "../../melodyeditor_export.h"
-
 namespace lmms
 {
 class MidiClip;
@@ -55,7 +52,7 @@ private:
 
 
 
-class MELODYEDITOR_EXPORT AbstractParser
+class AbstractParser // MELODYEDITOR_EXPORT
 {
     public:
         AbstractParser() = default;
