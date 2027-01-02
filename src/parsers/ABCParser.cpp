@@ -5,16 +5,17 @@
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
-#pragma once
-
-#include "../includes/Utilities.h"
-#include "ABCParser.h"
-
 extern "C"
 {
 	// third party tool
 	#include "../../ABC-parser/abc_parser.h"
 }
+
+#include "../../melodyeditor_export.h"
+#include "lmms_export.h"
+
+#include "../includes/Utilities.h"
+#include "ABCParser.h"
 
 #include "MidiClip.h"
 

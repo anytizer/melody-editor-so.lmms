@@ -5,12 +5,8 @@
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
-//#include "../../melodyeditor_export.h"
-
-#pragma once
-
-#include "StringReader.h"
 #include "AbstractParser.h"
+#include "StringReader.h"
 
 
 namespace

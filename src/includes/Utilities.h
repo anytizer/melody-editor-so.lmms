@@ -9,10 +9,11 @@
 
 #include <QString>
 #include <QList>
+#include <QMimeData>
 
 #include "Note.h"
 
-class QMimeData;
+//class QMimeData;
 
 namespace lmms
 {

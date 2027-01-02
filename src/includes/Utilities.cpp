@@ -4,10 +4,6 @@
  * Copyright (c) 2026 Bimal Poudel <anytizer@users.noreply.github.com>
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
- 
-#pragma once
-
-#include "Utilities.h"
 
 #include <QString>
 #include <QIODevice>
@@ -16,6 +12,8 @@
 #include <QTextStream>
 #include <QMimeData>
 #include <QFileInfo>
+
+#include "Utilities.h"
 
 #include "MidiClip.h"
 
