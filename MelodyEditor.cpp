@@ -67,7 +67,7 @@ MelodyEditor::MelodyEditor()
 		new SimpleParser(CARNATIC_DIALECT)
 	}
 	, m_parserModel(new ComboBoxModel(this, "Parser"))
-	, m_liveCodingModel(new BoolModel(true, this, "Live Coding"))
+	, m_liveCodingModel(new BoolModel(false, this, "Live Coding"))
 	, m_document(new QTextDocument(this))
 	, m_log(new QTextDocument(this))
 {
@@ -82,6 +82,12 @@ MelodyEditor::MelodyEditor()
 
 	connect(m_parserModel, &Model::dataChanged, this, &MelodyEditor::parse);
     connect(m_document, &QTextDocument::contentsChanged, this, &MelodyEditor::parse);
+
+	// Write to the clip as soon as it's connected. Do nothing when it's disconnected, because
+	// some parsers can write to the project even without a clip.
+	connect(this, &MelodyEditor::clipChanged, this, [this]{
+		if (m_midiClip) { forceParse(); }
+	}, Qt::QueuedConnection);
 }
 
 
@@ -112,9 +118,23 @@ void MelodyEditor::loadFile(const QString& filename)
 }
 
 
+void MelodyEditor::setMidiClip(MidiClip* midiClip)
+{
+	if (m_midiClip) { disconnect(m_midiClip, &QObject::destroyed, this, nullptr); }
+	m_midiClip = midiClip;
+	if (midiClip)
+	{
+		connect(midiClip, &QObject::destroyed, this, [this]{ setMidiClip(nullptr); });
+	}
+	// Live coding follows the connection, but the user may toggle it afterwards
+	m_liveCodingModel->setValue(midiClip != nullptr);
+	emit clipChanged(midiClip);
+}
+
+
 void MelodyEditor::importFromClip()
 {
-	if (!m_midiClip) { return m_log->setPlainText("Open a clip in Piano Roll first"); }
+	if (!m_midiClip) { return m_log->setPlainText("Connect to a clip first"); }
 	parser()->importFromClip(m_midiClip);
 
 	return m_log->setPlainText(parser()->logMessages());
@@ -149,6 +169,11 @@ void MelodyEditor::parse()
 	this->parseNotations(m_document->toPlainText());
 }
 
+
+void MelodyEditor::forceParse()
+{
+	this->parseNotations(m_document->toPlainText());
+}
 
 //! Select a parser
 AbstractParser* MelodyEditor::parser()

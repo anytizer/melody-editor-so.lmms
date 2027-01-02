@@ -11,7 +11,6 @@
 
 #include "MidiClip.h"
 #include "ToolPlugin.h"
-#include "PianoRoll.h"
 
 class QTextDocument;
 
@@ -23,7 +22,6 @@ namespace lmms
 namespace lmms::gui
 {
 	class MelodyEditorView;
-	class PianoRollWindow;
 }
 
 namespace lmms::melodyeditor
@@ -51,13 +49,15 @@ namespace lmms
 			void loadSettings(const QDomElement&) override {}
 			void loadFile(const QString& filename) override;
 
-			void setMidiClip(MidiClip* midiClip) { m_midiClip = midiClip; }
+			MidiClip* midiClip() { return m_midiClip; }
+			void setMidiClip(MidiClip* midiClip);
 
 			PluginView* instantiateView(QWidget*) override;
 
 		public slots:
 			void importFromClip();
 			void parse();
+			void forceParse();
 			void parseNotations(QString notations);
 
 		private:
@@ -73,6 +73,9 @@ namespace lmms
 			QString m_file;
 			QTextDocument* m_document;
 			QTextDocument* m_log;
+
+		signals:
+			void clipChanged(MidiClip*);
 
 		friend class lmms::gui::MelodyEditorView;
 	};
