@@ -1,6 +1,17 @@
 # Significant Changes (Monthly)
 
 
+## 2027-01
+
+- Removed dependency of tweaking PianoRoll
+- Added prominent git hash as a dynamic version string
+- Added MelodyEditorVersion.h.in as a template
+- Add export control of the shared library
+- Wrote test scripts as a separate project that
+	- does not build lmms or melodyeditor
+	- consumes their libraries
+	- still, utilizes major sources
+
 ## 2026-12
 
 - Each parsers now refer to Strings class (Utilities.h) for constant literals.

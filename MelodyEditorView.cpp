@@ -25,6 +25,7 @@
 #include <QSlider>
 
 #include "DataFile.h"
+#include "MelodyEditorVersion.h" // generated file
 #include "MelodyEditor.h"
 #include "MelodyEditorView.h"
 #include "MelodyEditorTextArea.h"
@@ -52,7 +53,8 @@ namespace lmms::gui
 	{
 		int buttonHeight = 32;
 
-		this->setWindowTitle(MelodyEditorStrings::name); // "Melody Editor (Text Based)" // optional | overrides
+		QString version = QString("%1 - %2").arg(MelodyEditorStrings::name).arg(MELODYEDITOR_VERSION);
+		this->setWindowTitle(version); // "Melody Editor (Text Based)" // optional | overrides
 		this->setAcceptDrops(true);
 		this->setMinimumSize(600, 400);
 

@@ -1,3 +1,21 @@
+# Get the latest abbreviated commit hash of the working branch
+execute_process(
+  COMMAND git rev-parse --short HEAD
+  WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+  OUTPUT_VARIABLE MELODYEDITOR_VERSION
+  OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+if(NOT MELODYEDITOR_VERSION)
+  set(MELODYEDITOR_VERSION "Unknown")
+endif()
+
+# Generate MelodyeditorVersion.h in the source directory
+configure_file(
+  ${CMAKE_CURRENT_SOURCE_DIR}/MelodyeditorVersion.h.in
+  ${CMAKE_CURRENT_SOURCE_DIR}/MelodyeditorVersion.h
+  @ONLY
+)
+
 include(BuildPlugin)
 
 BUILD_PLUGIN(
@@ -5,6 +23,7 @@ BUILD_PLUGIN(
 
     # export control: as library?
     melodyeditor_export.h
+	MelodyEditorVersion.h # generated file
 
     # source files
     MelodyEditor.cpp
@@ -54,3 +73,6 @@ BUILD_PLUGIN(
         src/assets/ns-hindustani.svg
         src/assets/ns-carnatic.svg
 )
+
+# For version
+# target_include_directories(melodyeditor PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

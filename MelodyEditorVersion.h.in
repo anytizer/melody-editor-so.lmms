@@ -1,0 +1,3 @@
+#pragma once
+
+#define MELODYEDITOR_VERSION "@MELODYEDITOR_VERSION@"
