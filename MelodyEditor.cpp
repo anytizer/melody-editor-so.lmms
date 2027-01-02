@@ -16,6 +16,7 @@
 #include <QTextDocument>
 
 #include "ComboBoxModel.h"
+
 #include "embed.h"
 #include "plugin_export.h"
 #include "melodyeditor_export.h"
@@ -58,9 +59,9 @@ extern "C"
 MelodyEditor::MelodyEditor()
 	: ToolPlugin(&melodyeditor_plugin_descriptor, nullptr)
 	, m_parsers{
-		//new ABCParser(),
-		//new AldaParser(),
-		//new BhatkhandeParser(),
+		new ABCParser(),
+		new AldaParser(),
+		new BhatkhandeParser(),
 		new SimpleParser(ENGLISH_DIALECT),
 		new SimpleParser(HINDUSTANI_DIALECT),
 		new SimpleParser(CARNATIC_DIALECT)

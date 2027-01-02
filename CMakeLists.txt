@@ -3,14 +3,19 @@ include(BuildPlugin)
 BUILD_PLUGIN(
     melodyeditor
 
-    # Source files
+    # export control: as library?
+    melodyeditor_export.h
+
+    # source files
     MelodyEditor.cpp
     MelodyEditorTextArea.cpp
     MelodyEditorView.cpp
 
+    # dependenies
     src/includes/NotationsFormatter.cpp
     src/includes/Utilities.cpp
 
+    # parsers
     src/parsers/ABCParser.cpp
     src/parsers/AldaParser.cpp
     src/parsers/BhatkhandeParser.cpp
@@ -18,7 +23,7 @@ BUILD_PLUGIN(
     src/parsers/SimpleParser.cpp
     src/parsers/StringReader.cpp
 
-    # ABC parser
+    # communicator to ABC parser
     ABC-parser/abc_parser.c
 
     # Headers
