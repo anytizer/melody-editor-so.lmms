@@ -3,6 +3,9 @@
  * 
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
+
+#pragma once
+
 #include "../includes/Utilities.h"
 #include "AldaParser.h"
 

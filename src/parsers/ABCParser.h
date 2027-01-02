@@ -5,8 +5,7 @@
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
-#ifndef MELODY_EDITOR_ABC_PARSER_H
-#define MELODY_EDITOR_ABC_PARSER_H
+#pragma once
 
 #include "../includes/Utilities.h"
 #include "MidiClip.h"
@@ -53,5 +52,3 @@ private:
 
 
 }
-
-#endif // MELODY_EDITOR_ABC_PARSER_H

@@ -7,6 +7,8 @@
 
 //#include "../../melodyeditor_export.h"
 
+#pragma once
+
 #include "StringReader.h"
 #include "AbstractParser.h"
 

@@ -7,7 +7,6 @@
 
 #pragma once
 
-
 #include "../../melodyeditor_export.h"
 
 #include "../includes/Utilities.h"

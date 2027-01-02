@@ -5,9 +5,9 @@
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
- #pragma once
+#pragma once
 
- #include <QString>
+#include <QString>
 
 namespace lmms::melodyeditor
 {
