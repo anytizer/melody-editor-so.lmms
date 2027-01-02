@@ -55,12 +55,18 @@ BUILD_PLUGIN(
     
     MOCFILES
         MelodyEditor.h
-        #MelodyEditorTextArea.h
-        #MelodyEditorView.h
-        #src/includes/NotationsFormatter.h
-        #src/includes/Utilities.h
-        #src/parsers/AbstractParser.h
-        #src/parsers/SimpleDialects.h
+        MelodyEditorTextArea.h
+        MelodyEditorView.h
+        
+		src/includes/NotationsFormatter.h
+        src/includes/Utilities.h
+
+        src/parsers/AbstractParser.h
+		src/parsers/ABCParser.h
+        src/parsers/AldaParser.h
+        src/parsers/BhatkhandeParser.h
+        src/parsers/SimpleDialects.h
+        src/parsers/SimpleParser.h
 
         ABC-parser/abc_parser.h
 
