@@ -5,26 +5,21 @@
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
-extern "C"
-{
-	// third party tool
-	#include "../../ABC-parser/abc_parser.h"
+extern "C" {
+// third party tool
+#include "../../ABC-parser/abc_parser.h"
 }
 
 #include "../../melodyeditor_export.h"
-#include "lmms_export.h"
-
 #include "../includes/Utilities.h"
 #include "ABCParser.h"
-
 #include "MidiClip.h"
+#include "lmms_export.h"
 
-namespace lmms::melodyeditor
-{
+namespace lmms::melodyeditor {
 
-static constexpr int MAX_VOICES = 10; // do not enter a big number!!
+static constexpr int MAX_VOICES = 10;  // do not enter a big number!!
 static constexpr int MAX_NOTES = 2048; // 1024; // 512; // 256; // 128; // pool exhausted
-
 
 void ABCParser::parse(const QString& string)
 {
@@ -54,10 +49,10 @@ void ABCParser::parse(const QString& string)
 	for (int poolNum = 0; poolNum < MAX_VOICES; poolNum++)
 	{
 		int timePos = 0;
-		struct note *n = pool_first_note(&g_pools[poolNum]);
+		struct note* n = pool_first_note(&g_pools[poolNum]);
 		while (n)
 		{
-			for (int noteNum=0; noteNum < n->chord_size; noteNum++)
+			for (int noteNum = 0; noteNum < n->chord_size; noteNum++)
 			{
 				m_notes.push_back(Note(n->duration, timePos, n->midi_note[noteNum]));
 			}
@@ -71,13 +66,12 @@ void ABCParser::parse(const QString& string)
 	sheet_reset(&g_sheet);
 }
 
-
 std::vector<const Model*> ABCParser::write(MidiClip* clipInPianoRoll)
 {
 	if (!clipInPianoRoll || m_notes.empty()) { return {}; }
 
 	clipInPianoRoll->clear();
-	for (auto note: m_notes)
+	for (auto note : m_notes)
 	{
 		clipInPianoRoll->addNote(note, false);
 	}
@@ -96,6 +90,5 @@ QString ABCParser::importFromSong()
 
 bool ABCParser::supportsSongImport()
 { return false; }
-
 
 } // namespace lmms::melodyeditor

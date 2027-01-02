@@ -1,27 +1,25 @@
 /**
  * AldaParser.cpp
- * 
+ *
  * Copyright (c) 2026 Alex <allejok96@users.noreply.github.com>
  */
 
-#include "../includes/Utilities.h"
 #include "AldaParser.h"
-
-#include <exception>
-#include <set>
-#include <vector>
 
 #include <QDomDocument>
 #include <QFile>
 #include <QSet>
 #include <QTextStream>
+#include <exception>
+#include <set>
+#include <vector>
 
+#include "../includes/Utilities.h"
 #include "Engine.h"
 #include "Instrument.h"
 #include "InstrumentTrack.h"
 #include "MidiClip.h"
 #include "Song.h"
-
 
 namespace lmms::melodyeditor {
 
@@ -276,13 +274,6 @@ int noteNumber(char c)
 
 } // end of anonymous namespace
 
-
-
-
-
-
-
-
 int AldaStringReader::readAccidentals()
 {
 	int offset = 0;
@@ -290,18 +281,22 @@ int AldaStringReader::readAccidentals()
 	{
 		switch (peek())
 		{
-		case '-': offset -= 1; break;
-		case '+': offset += 1; break;
-		case '_': offset = 0; break;
-		default: return offset;
+		case '-':
+			offset -= 1;
+			break;
+		case '+':
+			offset += 1;
+			break;
+		case '_':
+			offset = 0;
+			break;
+		default:
+			return offset;
 		}
 		advance();
 	}
 	return offset;
 }
-
-
-
 
 float AldaStringReader::readDuration()
 {
@@ -329,9 +324,6 @@ float AldaStringReader::readDuration()
 	return duration;
 }
 
-
-
-
 KeySignature AldaStringReader::readKeySig()
 {
 	KeySignature keySig = DEFAULT_KEY_SIG;
@@ -350,9 +342,6 @@ KeySignature AldaStringReader::readKeySig()
 	return keySig;
 }
 
-
-
-
 int AldaStringReader::readRepetitions()
 {
 	if (!consume('*')) { return 1; }
@@ -362,48 +351,43 @@ int AldaStringReader::readRepetitions()
 	return repetitions;
 }
 
-
-
-
 EventPtr readAndCreateEvent(AldaStringReader& s)
 {
 	char c = s.peek();
-	if (('a' <= c && c <= 'g') || c == 'r')
-	{
-		return std::make_shared<ChordEvent>(s);
-	}
+	if (('a' <= c && c <= 'g') || c == 'r') { return std::make_shared<ChordEvent>(s); }
 
 	switch (s.advance())
 	{
-	case '(': return std::make_shared<AttributeEvent>(s);
-	case '%': return std::make_shared<MarkerEvent>(s, /*definition*/ true);
-	case '@': return std::make_shared<MarkerEvent>(s);
-    case '>': return std::make_shared<OctaveChangeEvent>(s, 1);
-	case '<': return std::make_shared<OctaveChangeEvent>(s, -1);
-    case 'o': return std::make_shared<OctaveChangeEvent>(s);
-	case '[': return std::make_shared<SequenceEvent>(s);
-	case '{': return std::make_shared<SequenceEvent>(s, /*cram*/ true);
-	case 'v': return std::make_shared<VoiceChangeEvent>(s);
-	default: throw ParserError(s.pos() + "unexpected character: " + c);
+	case '(':
+		return std::make_shared<AttributeEvent>(s);
+	case '%':
+		return std::make_shared<MarkerEvent>(s, /*definition*/ true);
+	case '@':
+		return std::make_shared<MarkerEvent>(s);
+	case '>':
+		return std::make_shared<OctaveChangeEvent>(s, 1);
+	case '<':
+		return std::make_shared<OctaveChangeEvent>(s, -1);
+	case 'o':
+		return std::make_shared<OctaveChangeEvent>(s);
+	case '[':
+		return std::make_shared<SequenceEvent>(s);
+	case '{':
+		return std::make_shared<SequenceEvent>(s, /*cram*/ true);
+	case 'v':
+		return std::make_shared<VoiceChangeEvent>(s);
+	default:
+		throw ParserError(s.pos() + "unexpected character: " + c);
 	}
 }
-
-
-
 
 void Event::repeatedEval(Score& score, Part& part, int currentRepetition)
 {
 	for (int i = 1; i <= m_repeats; i++)
 	{
-		if (inRange(i, m_ranges))
-		{
-			eval(score, part, currentRepetition);
-		}
+		if (inRange(i, m_ranges)) { eval(score, part, currentRepetition); }
 	}
 }
-
-
-
 
 AttributeEvent::AttributeEvent(AldaStringReader& s)
 {
@@ -413,59 +397,55 @@ AttributeEvent::AttributeEvent(AldaStringReader& s)
 	// TODO
 }
 
-
-
-
 void AttributeEvent::eval(Score& score, Part& part, int currentRepetition)
 {
 	QString word;
 
-
 	if (word == "tempo")
 	{
-		//tempo(float denom, float bpm)
-		//tempo(string duration, float bpm)
+		// tempo(float denom, float bpm)
+		// tempo(string duration, float bpm)
 	}
 	else if (word == "")
 	{
-		//metric-modulation(float|string denomOrDuration, float|string denomOrDuration)
+		// metric-modulation(float|string denomOrDuration, float|string denomOrDuration)
 	}
 	else if (word == "")
 	{
-		//quantization|quantize|quant(float percentage)
+		// quantization|quantize|quant(float percentage)
 	}
 	else if (word == "")
 	{
-		//volume|vol(float percentage)
+		// volume|vol(float percentage)
 	}
 	else if (word == "")
 	{
-		//track-volume|track-vol(float percentage)
+		// track-volume|track-vol(float percentage)
 	}
 	else if (word == "")
 	{
-	  // "pppppp": 0.00787, // 1
-	  // "ppppp":  0.08419, // 11
-	  // "pppp":   0.16051, // 20
-	  // "ppp":    0.23683, // 30
-	  // "pp":     0.31314, // 40
-	  // "p":      0.38946, // 49
-	  // "mp":     0.46578, // 59
-	  // "mf":     0.54210, // 69
-	  // "f":      0.61841, // 79
-	  // "ff":     0.69473, // 88
-	  // "fff":    0.77105, // 98
-	  // "ffff":   0.84737, // 108
-	  // "fffff":  0.92368, // 117
-	  // "ffffff": 1.00000, // 127
+		// "pppppp": 0.00787, // 1
+		// "ppppp":  0.08419, // 11
+		// "pppp":   0.16051, // 20
+		// "ppp":    0.23683, // 30
+		// "pp":     0.31314, // 40
+		// "p":      0.38946, // 49
+		// "mp":     0.46578, // 59
+		// "mf":     0.54210, // 69
+		// "f":      0.61841, // 79
+		// "ff":     0.69473, // 88
+		// "fff":    0.77105, // 98
+		// "ffff":   0.84737, // 108
+		// "fffff":  0.92368, // 117
+		// "ffffff": 1.00000, // 127
 	}
 	else if (word == "")
 	{
-		//panning|pan(float percentage)
+		// panning|pan(float percentage)
 	}
 	else if (word == "")
 	{
-		//set-duration(float beats | float ms)
+		// set-duration(float beats | float ms)
 	}
 	else if (word == "")
 	{
@@ -477,16 +457,13 @@ void AttributeEvent::eval(Score& score, Part& part, int currentRepetition)
 	}
 	else if (word == "")
 	{
-		//transposition|transpose(int semitones)
+		// transposition|transpose(int semitones)
 	}
 	else if (word == "")
 	{
 		// reference-pitch|tuning-constant(float freq)
 	}
 }
-
-
-
 
 ChordEvent::ChordEvent(AldaStringReader& s)
 {
@@ -498,37 +475,25 @@ ChordEvent::ChordEvent(AldaStringReader& s)
 		s.consume(FLUFF);
 
 		// As an extension to alda: set the length of a chord at the end using c/e/g/4
-		if (s.isDigit())
-		{
-			m_duration = s.readDuration();
-		}
+		if (s.isDigit()) { m_duration = s.readDuration(); }
 	}
 	m_repeats = s.readRepetitions();
 }
 
-
-
-
 void ChordEvent::eval(Score& score, Part& part, int currentRepetition)
 {
 	// Set default note duration according to non-standard c/e/g/4 syntax
-	if (m_duration > 0)
-	{
-		part.currentVoice->defaultDuration = m_duration;
-	}
+	if (m_duration > 0) { part.currentVoice->defaultDuration = m_duration; }
 
 	float startOfChord = part.currentVoice->pos;
 
-	for (auto& child: m_children)
+	for (auto& child : m_children)
 	{
 		// Move back to the start before each note
 		part.currentVoice->pos = startOfChord;
 		child->repeatedEval(score, part, currentRepetition);
 	}
 }
-
-
-
 
 MarkerEvent::MarkerEvent(AldaStringReader& s, bool isDefinition)
 {
@@ -537,23 +502,14 @@ MarkerEvent::MarkerEvent(AldaStringReader& s, bool isDefinition)
 	s.consume(FLUFF);
 }
 
-
-
-
 void MarkerEvent::eval(Score& score, Part& part, int)
 {
-	if (m_isDefinition)
-	{
-		score.markers[m_name] = part.currentVoice->pos;
-	}
+	if (m_isDefinition) { score.markers[m_name] = part.currentVoice->pos; }
 	else
 	{
 		part.currentVoice->pos = score.markers[m_name];
 	}
 }
-
-
-
 
 NoteOrRestEvent::NoteOrRestEvent(AldaStringReader& s)
 {
@@ -562,32 +518,26 @@ NoteOrRestEvent::NoteOrRestEvent(AldaStringReader& s)
 
 	if (m_noteNumber < 0 && letter != 'r') { throw ParserError("expected note letter or rest"); }
 
-    m_noteNumber += s.readAccidentals();
+	m_noteNumber += s.readAccidentals();
 
 	s.consume(FLUFF);
 
-    if (s.isDigit())
+	if (s.isDigit()) { m_duration = s.readDuration(); }
+
+	if (s.consume('~'))
 	{
-		m_duration = s.readDuration();
+		m_slur = true;
+		s.consume(FLUFF);
 	}
 
-    if (s.consume('~'))
-    {
-        m_slur = true;
-        s.consume(FLUFF);
-    }
-
-    m_repeats = s.readRepetitions();
+	m_repeats = s.readRepetitions();
 }
-
-
-
 
 void NoteOrRestEvent::eval(Score& score, Part& part, int)
 {
 	Voice* v = part.currentVoice;
 	float fullDuration = m_duration >= 0 ? m_duration : v->defaultDuration;
-    v->defaultDuration = fullDuration;
+	v->defaultDuration = fullDuration;
 
 	if (m_noteNumber < 0)
 	{
@@ -616,9 +566,6 @@ void NoteOrRestEvent::eval(Score& score, Part& part, int)
 	v->pos += fullDuration;
 }
 
-
-
-
 OctaveChangeEvent::OctaveChangeEvent(AldaStringReader& s, int relativeChange)
 {
 	if (relativeChange != 0)
@@ -634,20 +581,14 @@ OctaveChangeEvent::OctaveChangeEvent(AldaStringReader& s, int relativeChange)
 	s.consume(FLUFF);
 }
 
-
-
 void OctaveChangeEvent::eval(Score&, Part& part, int)
 {
-	if (m_relative)
-	{
-		part.currentVoice->octave += m_value;
-	}
+	if (m_relative) { part.currentVoice->octave += m_value; }
 	else
 	{
 		part.currentVoice->octave = m_value;
 	}
 }
-
 
 SequenceEvent::SequenceEvent(AldaStringReader& s, bool cram)
 {
@@ -669,15 +610,12 @@ SequenceEvent::SequenceEvent(AldaStringReader& s, bool cram)
 	m_repeats = s.readRepetitions();
 }
 
-
-
-
 void SequenceEvent::eval(Score& score, Part& part, int currentRepetition)
 {
 	// TODO create separate CramEvent
 	if (!m_cram)
 	{
-		for (auto& child: m_children)
+		for (auto& child : m_children)
 		{
 			child->repeatedEval(score, part, currentRepetition);
 		}
@@ -690,7 +628,7 @@ void SequenceEvent::eval(Score& score, Part& part, int currentRepetition)
 	std::vector<Note> cramNotes;
 
 	std::swap(cramNotes, part.notes);
-	for (auto& child: m_children)
+	for (auto& child : m_children)
 	{
 		child->repeatedEval(score, part, currentRepetition);
 	}
@@ -700,7 +638,7 @@ void SequenceEvent::eval(Score& score, Part& part, int currentRepetition)
 	float actualDuration = endOfCram - startOfCram;
 	float scaleFactor = wantedDuration / actualDuration;
 
-	 // Move the time cursor to the expected position
+	// Move the time cursor to the expected position
 	part.currentVoice->pos = startOfCram + wantedDuration;
 	part.currentVoice->defaultDuration = wantedDuration;
 
@@ -715,12 +653,7 @@ void SequenceEvent::eval(Score& score, Part& part, int currentRepetition)
 		note.setLength(end - noteStart);
 		part.notes.push_back(std::move(note));
 	}
-
 }
-
-
-
-
 
 VariableEvent::VariableEvent(AldaStringReader& s)
 {
@@ -741,8 +674,6 @@ VariableEvent::VariableEvent(AldaStringReader& s)
 	m_repeats = s.readRepetitions();
 }
 
-
-
 void VariableEvent::eval(Score& score, Part& part, int currentRepetition)
 {
 	// Definition
@@ -758,13 +689,11 @@ void VariableEvent::eval(Score& score, Part& part, int currentRepetition)
 		score.warnings.append("no variable called " + m_name);
 		return;
 	}
-	for (auto& child: score.variables[m_name])
+	for (auto& child : score.variables[m_name])
 	{
 		child->repeatedEval(score, part, currentRepetition);
 	}
 }
-
-
 
 VoiceChangeEvent::VoiceChangeEvent(AldaStringReader& s)
 {
@@ -772,8 +701,6 @@ VoiceChangeEvent::VoiceChangeEvent(AldaStringReader& s)
 	if (!s.consume(':')) { throw ParserError(s.pos() + "expected : after voice number"); }
 	s.consume(FLUFF);
 }
-
-
 
 void VoiceChangeEvent::eval(Score& score, Part& part, int currentRepetition)
 {
@@ -788,22 +715,13 @@ void VoiceChangeEvent::eval(Score& score, Part& part, int currentRepetition)
 		// Get the voice with the largest pos, or the one with the highest ID number
 		// Alda works by using the larges pos, or last created voice (which has the highest number presumably)
 		auto lastVoiceToFinish = std::max_element(part.voices.begin(), part.voices.end(),
-			[](auto& v1, auto& v2)
-			{
-				return std::tie(v1.second.pos, v1.first) < std::tie(v2.second.pos, v2.first);
-			}
-			);
+			[](auto& v1, auto& v2) { return std::tie(v1.second.pos, v1.first) < std::tie(v2.second.pos, v2.first); });
 
 		part.voices[0] = lastVoiceToFinish->second;
 	}
 
 	part.currentVoice = &part.voices[m_number];
 }
-
-
-
-
-
 
 std::vector<Part*> AldaParser::parsePartDefinition()
 {
@@ -818,7 +736,7 @@ std::vector<Part*> AldaParser::parsePartDefinition()
 	{
 		auto nameOrAlias = s.readString(NAME, "expected instrument name");
 
-		std::vector<QString> trueNames {nameOrAlias};
+		std::vector<QString> trueNames{nameOrAlias};
 
 		// If the name is a known alias, expand it to a list of true names
 		if (m_score.aliases.contains(nameOrAlias))
@@ -827,12 +745,9 @@ std::vector<Part*> AldaParser::parsePartDefinition()
 		}
 
 		// Append names but skip duplicates
-		for (const auto& trueName: trueNames)
+		for (const auto& trueName : trueNames)
 		{
-			if (!names.contains(trueName))
-			{
-				names.push_back(trueName);
-			}
+			if (!names.contains(trueName)) { names.push_back(trueName); }
 		}
 		s.consume(FLUFF);
 		if (!s.consume('/')) { break; }
@@ -859,16 +774,13 @@ std::vector<Part*> AldaParser::parsePartDefinition()
 	// Step 3: create Parts for each name if needed
 	//
 	std::vector<Part*> parts;
-	for (const auto& name: names)
+	for (const auto& name : names)
 	{
 		parts.push_back(&m_score.parts[name]);
 	}
 
 	return parts;
 }
-
-
-
 
 InstrumentTrack* createTrackForPart(const QString& partName)
 {
@@ -891,9 +803,6 @@ InstrumentTrack* createTrackForPart(const QString& partName)
 	return track;
 }
 
-
-
-
 MidiClip* getClipForPart(const QString& partName, bool createMissing)
 {
 	// Return the clip at the beginning of the first track named partName
@@ -902,12 +811,9 @@ MidiClip* getClipForPart(const QString& partName, bool createMissing)
 		if (track->type() != Track::Type::Instrument || track->name() != partName) { continue; }
 		if (track->numOfClips() == 0 && !createMissing) { return nullptr; }
 		auto instrumentTrack = static_cast<InstrumentTrack*>(track);
-		for (Clip* clip: track->getClips())
+		for (Clip* clip : track->getClips())
 		{
-			if (clip->startPosition() == 0)
-			{
-				return static_cast<MidiClip*>(clip);
-			}
+			if (clip->startPosition() == 0) { return static_cast<MidiClip*>(clip); }
 		}
 		return createMissing ? new MidiClip(instrumentTrack) : nullptr;
 	}
@@ -915,16 +821,10 @@ MidiClip* getClipForPart(const QString& partName, bool createMissing)
 	// No track found with that name, create one with and add a clip
 	if (createMissing)
 	{
-		if (auto track = createTrackForPart(partName))
-		{
-			return new MidiClip(track);
-		}
+		if (auto track = createTrackForPart(partName)) { return new MidiClip(track); }
 	}
 	return nullptr;
 }
-
-
-
 
 void AldaParser::parse(const QString& string)
 {
@@ -933,7 +833,7 @@ void AldaParser::parse(const QString& string)
 	m_score = {};
 
 	// Create the default part (null-named) and set it to be the one we're currently writing to
-	std::vector<Part*> currentParts = { &m_score.parts[QString()] };
+	std::vector<Part*> currentParts = {&m_score.parts[QString()]};
 
 	// Step 1: Parse the string and create Events.
 	// Each event gets added to one or more Parts of the Score, depending on the part definition.
@@ -949,7 +849,7 @@ void AldaParser::parse(const QString& string)
 			if (currentParts.empty()) { throw ParserError("unknown error during part def parsing"); }
 			continue;
 		}
-		for (Part* part: currentParts)
+		for (Part* part : currentParts)
 		{
 			part->events.push_back(readAndCreateEvent(s));
 		}
@@ -960,17 +860,14 @@ void AldaParser::parse(const QString& string)
 	// The interesting result is that they can add Notes to each Part, but to keep track
 	// of what octave and time position, they rely on the values found in each Voice
 
-	for (auto& [partName, part]: m_score.parts)
+	for (auto& [partName, part] : m_score.parts)
 	{
-		for (EventPtr event: part.events)
+		for (EventPtr event : part.events)
 		{
 			event->repeatedEval(m_score, part, 1);
 		}
 	}
 }
-
-
-
 
 bool AldaParser::isSafeToWrite(const MidiClip* clipInPianoRoll, const std::vector<const Model*>& previouslyChanged)
 {
@@ -978,20 +875,15 @@ bool AldaParser::isSafeToWrite(const MidiClip* clipInPianoRoll, const std::vecto
 	return true;
 }
 
-
-
-
 std::vector<const Model*> AldaParser::write(MidiClip* clipInPianoRoll)
 {
 	std::vector<const Model*> changedClips;
 
-	for (const auto& [name, part]: m_score.parts)
+	for (const auto& [name, part] : m_score.parts)
 	{
 		if (part.notes.empty()) { continue; }
 
-		auto clip = name.isNull()
-			? clipInPianoRoll
-			: getClipForPart(name, /*createMissing*/ true);
+		auto clip = name.isNull() ? clipInPianoRoll : getClipForPart(name, /*createMissing*/ true);
 
 		if (clip == nullptr)
 		{
@@ -999,17 +891,12 @@ std::vector<const Model*> AldaParser::write(MidiClip* clipInPianoRoll)
 			continue;
 		}
 
-
 		writeNotesToMidiClip(part.notes, clip);
 		changedClips.push_back(clip);
 	}
 
 	return changedClips;
 }
-
-
-
-
 
 bool AldaParser::supportsClipImport()
 { return false; }
@@ -1023,4 +910,4 @@ QString AldaParser::importFromSong()
 bool AldaParser::supportsSongImport()
 { return false; }
 
-}
+} // namespace lmms::melodyeditor
