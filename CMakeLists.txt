@@ -9,10 +9,10 @@ if(NOT MELODYEDITOR_VERSION)
   set(MELODYEDITOR_VERSION "Unknown")
 endif()
 
-# Generate MelodyeditorVersion.h in the source directory
+# Generate MelodyEditorVersion.h in the source directory
 configure_file(
-  ${CMAKE_CURRENT_SOURCE_DIR}/MelodyeditorVersion.h.in
-  ${CMAKE_CURRENT_SOURCE_DIR}/MelodyeditorVersion.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/MelodyEditorVersion.h.in
+  ${CMAKE_CURRENT_SOURCE_DIR}/MelodyEditorVersion.h
   @ONLY
 )
 
@@ -22,42 +22,45 @@ BUILD_PLUGIN(
     melodyeditor
 
     # export control: as library?
-    melodyeditor_export.h
-	MelodyEditorVersion.h # generated file
-
-    # source files
-    MelodyEditor.cpp
-    MelodyEditorTextArea.cpp
-    MelodyEditorView.cpp
-
+    melodyeditor_export.h # dynamic values
+    MelodyEditorVersion.h # generated file
+    
     # dependenies
     src/includes/NotationsFormatter.cpp
     src/includes/Utilities.cpp
 
+    # Headers
+    src/parsers/AbstractParser.h
+    src/parsers/ABCParser.h
+    src/parsers/AldaParser.h
+    src/parsers/BhatkhandeParser.h
+    src/parsers/SimpleDialects.h
+    src/parsers/SimpleParser.h
+
     # parsers
+    src/parsers/StringReader.cpp
     src/parsers/ABCParser.cpp
     src/parsers/AldaParser.cpp
     src/parsers/BhatkhandeParser.cpp
     src/parsers/SimpleDialects.cpp
     src/parsers/SimpleParser.cpp
-    src/parsers/StringReader.cpp
-
+    
     # communicator to ABC parser
     ABC-parser/abc_parser.c
 
-    # Headers
-    src/parsers/AbstractParser.h
-
+    # source files
+    MelodyEditor.cpp
+    MelodyEditorTextArea.cpp
+    MelodyEditorView.cpp
+    
     MOCFILES
         MelodyEditor.h
-        MelodyEditorTextArea.h
-        MelodyEditorView.h
-
-        src/includes/NotationsFormatter.h
-        src/includes/Utilities.h
-
-        src/parsers/AbstractParser.h
-        src/parsers/SimpleDialects.h
+        #MelodyEditorTextArea.h
+        #MelodyEditorView.h
+        #src/includes/NotationsFormatter.h
+        #src/includes/Utilities.h
+        #src/parsers/AbstractParser.h
+        #src/parsers/SimpleDialects.h
 
         ABC-parser/abc_parser.h
 
@@ -75,4 +78,4 @@ BUILD_PLUGIN(
 )
 
 # For version
-# target_include_directories(melodyeditor PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(melodyeditor PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

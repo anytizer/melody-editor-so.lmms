@@ -29,6 +29,7 @@ namespace lmms::melodyeditor
 	class AbstractParser;
 }
 
+using lmms::MidiClip;
 using lmms::ToolPlugin;
 using lmms::gui::PluginView;
 using lmms::melodyeditor::AbstractParser;

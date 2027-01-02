@@ -10,8 +10,6 @@
  * Notes: Code enhanced with AI
  */
 
-#pragma once
-
 #include <algorithm> // for std::clamp
 
 #include <QStringList>

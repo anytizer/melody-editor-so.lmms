@@ -6,9 +6,6 @@
 
 #pragma once
 
-#include "melodyeditor_export.h"
-#include "AbstractParser.h"
-
 #include <array>
 #include <map>
 #include <memory>
@@ -18,7 +15,12 @@
 #include <QString>
 #include <QVariant>
 
+#include "../../melodyeditor_export.h"
+#include "lmms_export.h"
+
 #include "../includes/Utilities.h"
+#include "AbstractParser.h"
+
 #include "Note.h"
 
 #include "StringReader.h"

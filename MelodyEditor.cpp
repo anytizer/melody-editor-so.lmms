@@ -9,17 +9,16 @@
 
 #include <QWidget>
 
-#include "MelodyEditorView.h"
-#include "MelodyEditor.h"
-
 #include <QPlainTextDocumentLayout>
 #include <QTextDocument>
 
-#include "ComboBoxModel.h"
-
 #include "embed.h"
 #include "plugin_export.h"
-#include "melodyeditor_export.h"
+
+#include "ComboBoxModel.h"
+
+#include "MelodyEditor.h"
+#include "MelodyEditorView.h"
 
 #include "src/includes/Utilities.h"
 #include "src/parsers/AbstractParser.h"
@@ -58,10 +57,10 @@ extern "C"
 
 MelodyEditor::MelodyEditor()
 	: ToolPlugin(&melodyeditor_plugin_descriptor, nullptr)
-	, m_parsers{
-		new ABCParser(),
-		new AldaParser(),
-		new BhatkhandeParser(),
+	, m_parsers {
+		// new ABCParser(),
+		// new AldaParser(),
+		// new BhatkhandeParser(),
 		new SimpleParser(ENGLISH_DIALECT),
 		new SimpleParser(HINDUSTANI_DIALECT),
 		new SimpleParser(CARNATIC_DIALECT)

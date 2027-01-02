@@ -7,10 +7,14 @@
 
 #pragma once
 
+#include "../../melodyeditor_export.h"
+#include "lmms_export.h"
+
 #include "../includes/Utilities.h"
+#include "AbstractParser.h"
+
 #include "MidiClip.h"
 #include "Note.h"
-#include "AbstractParser.h"
 
 
 namespace lmms::melodyeditor
