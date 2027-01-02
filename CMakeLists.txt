@@ -84,4 +84,4 @@ BUILD_PLUGIN(
 )
 
 # For version
-target_include_directories(melodyeditor PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+# target_include_directories(melodyeditor PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
